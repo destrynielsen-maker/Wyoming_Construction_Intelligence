@@ -5,6 +5,21 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|casper|bldr-027200-2026</guid>
+      <title>[Casper] ranch,3 car basement, unfinished basement</title>
+      <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/1826eb5e-4299-4368-8eb6-5eb4a0dd6271</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLDR-027200-2026
+Issued: 2026-11-24
+Address: 2025 HEATHROW AVE CASPER WY
+Owner: 
+Contractor: 
+Valuation: 
+Units: </description>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|gillette|bpr2026-0185</guid>
       <title>[Gillette] 1850  SHALOM AVE</title>
       <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPR2026-0185%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
