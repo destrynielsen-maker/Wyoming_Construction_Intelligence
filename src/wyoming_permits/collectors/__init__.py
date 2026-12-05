@@ -1,3 +1,4 @@
 from .laramie_county_current import LaramieCountyCurrentCollector
+from .smartgov_issued import TOWN_OF_JACKSON
 
-COLLECTORS = [LaramieCountyCurrentCollector()]
+COLLECTORS = [LaramieCountyCurrentCollector(), TOWN_OF_JACKSON]

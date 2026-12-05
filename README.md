@@ -25,6 +25,23 @@ Laramie County Planning & Development publishes official monthly permit reports 
 
 The collector discovers current-year monthly reports from the official county page, uses verified direct report URLs as fallback, and validates each PDF contains the expected Laramie County identity before accepting any records.
 
+
+### Town of Jackson
+
+The Town collector uses the official signed-out SmartGov issue-date search. It selects exact commercial-new and residential-new building case types, reconciles the number of unique permit IDs across all results pages, and checks the separate Issued field on each public detail page. Finaled or closed records require the same verified issue date. This search is independent of the oversized annual-report PDF route. [Town guest search](https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced)
+
+Town residential-new records are eligible for the general new-construction feed. Their category remains residential when the public evidence does not identify a single-family or multifamily subtype.
+
+The November 2026 acceptance run reconciled 52 Town results across all permit types. Three were in the scoped new-building cases. The two known report controls match their public permit detail dates. [B23-0244 issued Nov. 2](https://twn-jackson-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/62b9a1ee-1af0-4da1-90c0-b013013f4ed3) · [B26-0204 issued Nov. 17](https://twn-jackson-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/0dd5aa3e-5844-4e0c-93b9-b48600fc0402)
+
+Run the read-only guest check with Playwright 1.62.1 and system Chrome available.
+
+```sh
+node src/wyoming_permits/collectors/smartgov_issued.cjs town "Prior Month"
+```
+
+Teton County is a separate issuing authority with public record lookup. Its official commercial-new code included a building addition and renovation in the November result, so its current progress remains lookup-only for the issued new-building feed. [County issued record example](https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112) · [County report scope control](https://www.tetoncountywy.gov/ArchiveCenter/ViewFile/Item/781)
+
 ## Run locally
 
 ```bash

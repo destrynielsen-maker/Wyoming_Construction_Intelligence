@@ -1,0 +1,78 @@
+name: Town of Jackson issued source check (no deployment)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/wyoming_permits/collectors/smartgov_issued.*'
+      - 'src/wyoming_permits/collectors/__init__.py'
+      - 'src/wyoming_permits/classify.py'
+      - 'tests/test_smartgov_issued.py'
+      - '.github/workflows/jackson-source-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.head_ref == 'collector/jackson-teton-issued' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare standard public guest browser and native tests
+        run: |
+          command -v google-chrome
+          python -m pip install -r requirements.txt
+          npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
+      - name: Run repository tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Verify official Town records and preservation
+        env:
+          PYTHONPATH: src
+        shell: python
+        run: |
+          import json
+          import shutil
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from unittest.mock import patch
+          from xml.etree import ElementTree
+          from wyoming_permits import pipeline
+          from wyoming_permits.collectors import TOWN_OF_JACKSON
+          from wyoming_permits.storage import load_permits
+
+          observed = TOWN_OF_JACKSON.collect()
+          controls = {p.permit_number: p for p in observed.permits}
+          assert controls['B23-0244'].issued_date == '2026-11-02'
+          assert controls['B26-0204'].issued_date == '2026-11-17'
+          assert controls['B26-0205'].issued_date == '2026-11-17'
+          assert all(p.jurisdiction == TOWN_OF_JACKSON.name for p in observed.permits)
+
+          def rss_ids(folder):
+              return {p.name: {x.text for x in ElementTree.parse(p).findall('.//item/guid')}
+                      for p in folder.glob('*.xml')}
+          with TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              shutil.copytree('data', root / 'data')
+              shutil.copytree('public', root / 'public')
+              history = root / 'data/permits.json'
+              before = load_permits(history)
+              previous_rss = rss_ids(root / 'public/feeds')
+              with patch.object(pipeline, 'COLLECTORS', [TOWN_OF_JACKSON]), patch.object(TOWN_OF_JACKSON, 'collect', return_value=observed):
+                  pipeline.run(root)
+              after = load_permits(history)
+              current_rss = rss_ids(root / 'public/feeds')
+              assert set(before) <= set(after)
+              assert all(p.to_dict() == after[k].to_dict() for k,p in before.items())
+              assert all(guids <= current_rss[feed] for feed,guids in previous_rss.items())
+              assert all(row.key in after for row in observed.permits)
+              print(json.dumps({'accepted':len(controls), 'last_issue':max(p.issued_date for p in observed.permits),
+                                'history_preserved':len(before),'source':observed.note,'production_writes':0}))
