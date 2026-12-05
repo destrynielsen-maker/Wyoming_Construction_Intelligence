@@ -1,4 +1,53 @@
 {
-  "generated_at": "2026-12-05T18:51:15+00:00",
-  "builders": []
+  "generated_at": "2026-12-05T21:58:01+00:00",
+  "builders": [
+    {
+      "contractor": "Mateosky Construction, Inc",
+      "permits_90d": 2,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
+    },
+    {
+      "contractor": "Jackson Hole Contracting, Inc",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
+    },
+    {
+      "contractor": "TKG Construction, LLC",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
+    },
+    {
+      "contractor": "Ponderosa Builders, LLC",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
+    }
+  ]
 }

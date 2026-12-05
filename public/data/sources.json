@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:51:15+00:00",
+  "generated_at": "2026-12-05T21:58:01+00:00",
   "sources": [
     {
       "source": "Laramie County",
@@ -15,11 +15,31 @@
       "freshness_threshold_days": 45,
       "previous_records_seen": 1088,
       "record_count_change_pct": 0.0,
-      "last_attempt_at": "2026-12-05T18:51:15+00:00",
-      "last_success_at": "2026-12-05T18:51:15+00:00",
+      "last_attempt_at": "2026-12-05T21:58:01+00:00",
+      "last_success_at": "2026-12-05T21:58:01+00:00",
       "cached_data_available": true,
       "source_url": "https://www.laramiecountywy.gov/County-Government/County-Departments/Planning-Development",
       "note": "Official Laramie County monthly Building Permits Issued with Valuations reports (11 reports parsed); 11 fetched through read-only text fallback after direct county download failed"
+    },
+    {
+      "source": "Town of Jackson",
+      "status": "healthy",
+      "technical_status": "ok",
+      "freshness_status": "fresh",
+      "volume_status": "normal",
+      "records_seen": 5,
+      "qualifying_records": 5,
+      "newest_permit_date": "2026-11-17",
+      "oldest_permit_date": "2026-09-25",
+      "days_since_newest_permit": 18,
+      "freshness_threshold_days": 30,
+      "previous_records_seen": null,
+      "record_count_change_pct": null,
+      "last_attempt_at": "2026-12-05T21:58:01+00:00",
+      "last_success_at": "2026-12-05T21:58:01+00:00",
+      "cached_data_available": true,
+      "source_url": "https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced",
+      "note": "Official SmartGov issued-date window 2026-09-06 through 2026-12-05. Exact building case types: B-Residential New Construction, B-Residential new construction under 3001 sf, B-Commercial New Construction. Official permit detail issue dates verified. Unrelated permit types are outside this scope."
     }
   ]
 }
