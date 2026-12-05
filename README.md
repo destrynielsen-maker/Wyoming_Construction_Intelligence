@@ -42,6 +42,10 @@ node src/wyoming_permits/collectors/smartgov_issued.cjs town "Prior Month"
 
 Teton County is a separate issuing authority with public record lookup. Its official commercial-new code included a building addition and renovation in the November result, so its current progress remains lookup-only for the issued new-building feed. [County issued record example](https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112) · [County report scope control](https://www.tetoncountywy.gov/ArchiveCenter/ViewFile/Item/781)
 
+### City of Gillette
+
+The [City’s Residential New Buildings EnerGov layer](https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0) identifies permits with separate work class, status and issue date. The collector uses the City’s exact `New Single Family Detached` class and `Issued` status, reconciles source object identifiers, and reads `ISSUEDATE` in Mountain civil time. Coverage is limited to the latest 90 days of verified detached-home issuances within the City’s source. [Nov. 20 control](https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0/query?where=PMPERMIT_NUMBER%3D%27BPR2026-0178%27&outFields=%2A&returnGeometry=false&f=pjson) · [Nov. 23 control](https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0/query?where=PMPERMIT_NUMBER%3D%27BPR2026-0185%27&outFields=%2A&returnGeometry=false&f=pjson)
+
 ## Run locally
 
 ```bash
