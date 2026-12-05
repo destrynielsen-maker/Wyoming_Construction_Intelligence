@@ -12,7 +12,7 @@ This is the rep-facing source directory. Use permit sources to confirm that cons
 | **City of Laramie** | https://www.cityoflaramie.org/211/Building-Department-Code-Administration | Building department links to Civic Access for permit searches. |
 | **City of Laramie — reports** | https://www.cityoflaramie.org/1161/Building-Department-Reports | Monthly building snapshots and annual permit reports. Good market pulse. |
 | **City of Laramie — planning** | https://cityoflaramie.org/223/Application-Information-Fees-Submittal-S | Current planning projects plus Civic Access. Use this before building permits to catch projects earlier. |
-| **Casper** | https://eg.casperwy.gov/EnerGov_Prod/selfservice/City%20of%20Casper | EnerGov Citizen Self Service. Public permit/project research. |
+| **City of Casper** | https://eg.casperwy.gov/EnerGov_Prod/SelfService#/search | Public EnerGov issue-date search for City-issued new homes and principal commercial buildings. Coverage is a 30-day window requiring a verified issue date and issued status. Natrona County is a separate issuer. |
 | **Teton County / Jackson Hole** | https://co-teton-wy.smartgovcommunity.com/Public/Home | SmartGov permit/property research. High-value residential and commercial market. |
 | **Teton County records** | https://www.tetoncountywy.gov/1199/Planning-Building-Records | Official instructions for finding building and planning records via SmartGov and GIS. |
 | **Teton County activity archive** | https://www.tetoncountywy.gov/Archive.aspx?AMID=55 | Building Permit Activity reports archive. Useful for historical / trend work; verify recency before prospecting. |

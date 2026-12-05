@@ -1,0 +1,90 @@
+name: Casper official issued source acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/casper-source-acceptance.yml
+      - src/wyoming_permits/collectors/casper.py
+      - tests/test_casper.py
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.head_ref == 'collector/casper-issued' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the existing project tests
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+      - name: Verify permit identities and failure recovery in temporary files
+        env:
+          PYTHONPATH: src
+        shell: python
+        run: |
+          import csv
+          from datetime import date
+          import json
+          from pathlib import Path
+          import shutil
+          from tempfile import TemporaryDirectory
+          from unittest.mock import patch
+          from xml.etree import ElementTree
+
+          from wyoming_permits import pipeline
+          from wyoming_permits.collectors.casper import CasperCollector
+          from wyoming_permits.storage import load_permits
+
+          collector = CasperCollector()
+          observed = collector.collect(today=date(2026, 12, 5))
+          expected = {'BLDR-027200-2026':'2026-11-24','BLDC-025185-2026':'2026-11-19','BLDC-026253-2026':'2026-11-09'}
+          assert {p.permit_number:p.issued_date for p in observed.permits} == expected
+          assert all(p.jurisdiction == 'Casper' and p.project_name for p in observed.permits)
+          collector.lookback_days = 6
+          assert not collector.collect(today=date(2026, 12, 5)).permits
+          collector.lookback_days = 30
+
+          def guid_sets(public):
+              return {p.stem: {x.text for x in ElementTree.parse(p).findall('.//item/guid')}
+                      for p in (public / 'feeds').glob('*.xml')}
+
+          with TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              shutil.copytree('data', root / 'data')
+              public = root / 'public'
+              shutil.copytree('public', public)
+              history = root / 'data/permits.json'
+              before = load_permits(history)
+              old_feeds = guid_sets(public)
+              with patch.object(pipeline,'COLLECTORS',[collector]), patch.object(collector,'collect',return_value=observed):
+                  pipeline.run(root)
+                  success = pipeline.run(root)['sources'][0]
+              new_keys = {p.key for p in observed.permits}
+              after = load_permits(history)
+              assert set(after) == set(before) | new_keys
+              assert all(before[key].to_dict() == after[key].to_dict() for key in before)
+              published = json.loads((public / 'data/permits.json').read_text(encoding='utf-8'))['permits']
+              with (public / 'data/permits.csv').open(newline='',encoding='utf-8') as source:
+                  flat = list(csv.DictReader(source))
+              def ids(rows):
+                  return [(row['jurisdiction'],row['permit_number'],row['issued_date']) for row in rows]
+              assert ids(published) == ids(flat)
+              assert {p['permit_number']:p['issued_date'] for p in published if p['jurisdiction']=='Casper'} == expected
+              rss = guid_sets(public)
+              assert all(old_feeds[feed] <= rss[feed] for feed in old_feeds)
+              assert new_keys <= rss['new-construction']
+              with patch.object(pipeline,'COLLECTORS',[collector]), patch.object(collector,'collect',side_effect=OSError('isolated failure')):
+                  failed = pipeline.run(root)['sources'][0]
+              assert {key:p.to_dict() for key,p in load_permits(history).items()} == {key:p.to_dict() for key,p in after.items()}
+              assert failed['cached_records'] == 3 and failed['last_success_at'] == success['last_success_at']
+              assert guid_sets(public) == rss
+              print(json.dumps({'retained':len(before),'public_total':len(published),'official':expected,'production_writes':0}))
