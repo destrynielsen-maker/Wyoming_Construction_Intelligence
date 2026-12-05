@@ -25,6 +25,10 @@ COMMERCIAL_USE = re.compile(
     re.I,
 )
 NEW_HINT = re.compile(r"\b(new|ground[- ]up|construct|construction|shell|building)\b", re.I)
+TOWN_RESIDENTIAL_NEW_TYPES = {
+    "B-Residential New Construction",
+    "B-Residential new construction under 3001 sf",
+}
 
 def infer_units(text: str) -> int | None:
     values = []
@@ -48,11 +52,20 @@ def classify_permit(p: Permit) -> Permit:
         p.classification = "SINGLE_FAMILY"; p.qualifies = True; p.new_construction_confidence = "HIGH"
     elif COMMERCIAL_USE.search(text) and NEW_HINT.search(text) and not excluded:
         p.classification = "COMMERCIAL"; p.qualifies = True; p.new_construction_confidence = "HIGH"
+    elif (
+        p.state == "WY"
+        and p.jurisdiction == "Town of Jackson"
+        and raw.get("official_case_type") in TOWN_RESIDENTIAL_NEW_TYPES
+        and not excluded
+    ):
+        p.classification = "RESIDENTIAL"
+        p.qualifies = True
+        p.new_construction_confidence = "HIGH"
     else:
         p.classification = "OTHER"; p.qualifies = False; p.new_construction_confidence = "LOW"
     if not p.qualifies:
         p.score = 0; return p
-    score = {"MULTIFAMILY": 40, "COMMERCIAL": 30, "SINGLE_FAMILY": 15}[p.classification]
+    score = {"MULTIFAMILY": 40, "COMMERCIAL": 30, "SINGLE_FAMILY": 15, "RESIDENTIAL": 0}[p.classification]
     value = float(p.valuation or 0)
     if value >= 10_000_000: score += 20
     elif value >= 5_000_000: score += 15
