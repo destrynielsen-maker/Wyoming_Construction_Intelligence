@@ -66,7 +66,7 @@ jobs:
               history = root / 'data/permits.json'
               before = load_permits(history)
               previous_rss = rss_ids(root / 'public/feeds')
-              with patch.object(pipeline, 'COLLECTORS', [TOWN_OF_JACKSON]), patch.object(TOWN_OF_JACKSON, 'collect', return_value=observed):
+              with patch.object(pipeline, 'COLLECTORS', [TOWN_OF_JACKSON]), patch.object(type(TOWN_OF_JACKSON), 'collect', return_value=observed):
                   pipeline.run(root)
               after = load_permits(history)
               current_rss = rss_ids(root / 'public/feeds')
