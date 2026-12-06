@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:56:51+00:00",
+  "generated_at": "2026-12-06T06:51:29+00:00",
   "sources": [
     {
       "source": "Laramie County",
@@ -15,8 +15,8 @@
       "freshness_threshold_days": 45,
       "previous_records_seen": 1088,
       "record_count_change_pct": 0.0,
-      "last_attempt_at": "2026-12-06T00:56:51+00:00",
-      "last_success_at": "2026-12-06T00:56:51+00:00",
+      "last_attempt_at": "2026-12-06T06:51:29+00:00",
+      "last_success_at": "2026-12-06T06:51:29+00:00",
       "cached_data_available": true,
       "source_url": "https://www.laramiecountywy.gov/County-Government/County-Departments/Planning-Development",
       "note": "Official Laramie County monthly Building Permits Issued with Valuations reports (11 reports parsed); 11 fetched through read-only text fallback after direct county download failed"
@@ -35,8 +35,8 @@
       "freshness_threshold_days": 30,
       "previous_records_seen": 5,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-06T00:56:51+00:00",
-      "last_success_at": "2026-12-06T00:56:51+00:00",
+      "last_attempt_at": "2026-12-06T06:51:29+00:00",
+      "last_success_at": "2026-12-06T06:51:29+00:00",
       "cached_data_available": true,
       "source_url": "https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced",
       "note": "Official SmartGov issued-date window 2026-09-06 through 2026-12-05. Exact building case types: B-Residential New Construction, B-Residential new construction under 3001 sf, B-Commercial New Construction. Official permit detail issue dates verified. Unrelated permit types are outside this scope."
@@ -55,8 +55,8 @@
       "freshness_threshold_days": 14,
       "previous_records_seen": 9,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-06T00:56:51+00:00",
-      "last_success_at": "2026-12-06T00:56:51+00:00",
+      "last_attempt_at": "2026-12-06T06:51:29+00:00",
+      "last_success_at": "2026-12-06T06:51:29+00:00",
       "cached_data_available": true,
       "source_url": "https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0",
       "note": "City of Gillette detached single-family homes with Issued status and an official Mountain civil issue date from 2026-09-07 through 2026-12-05. 9 permits reconciled to 9 city GIS records. Manufactured homes, additions, commercial permits and Campbell County permits are outside the scope."
@@ -75,8 +75,8 @@
       "freshness_threshold_days": 14,
       "previous_records_seen": 3,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-06T00:56:51+00:00",
-      "last_success_at": "2026-12-06T00:56:51+00:00",
+      "last_attempt_at": "2026-12-06T06:51:29+00:00",
+      "last_success_at": "2026-12-06T06:51:29+00:00",
       "cached_data_available": true,
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/search",
       "note": "City of Casper Building Division issuances. 70 public permit records reconciled from 2026-11-06 through 2026-12-05; 3 issued new single-family homes and new principal commercial buildings collected. Coverage follows the City of Casper permit authority and excludes Natrona County agency records."
