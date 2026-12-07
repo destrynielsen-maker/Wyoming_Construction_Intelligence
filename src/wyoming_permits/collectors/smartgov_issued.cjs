@@ -5,6 +5,7 @@ const { existsSync } = require("node:fs");
 
 const SEARCH = "/ApplicationPublic/ApplicationSearchAdvanced";
 const DETAIL = "/PermittingPublic/PermitLandingPagePublic/Index/";
+const SMARTGOV_DOCUMENT_ORIGIN = "https://paladin-sg-prod-blobs.s3.amazonaws.com";
 const PRESETS = new Set(["Prior Month", "Last 7 Days", "Last 30 Days", "Last 90 Days"]);
 const ISSUERS = {
   town: {
@@ -181,8 +182,19 @@ async function countyPermitEvidence(page, issuer, number) {
   if (pdfUrl.origin !== issuer.base || !/^\/Blob\/[a-f0-9-]{36}$/i.test(pdfUrl.pathname)) {
     throw new Error("Unexpected official SmartGov permit PDF link for " + number);
   }
-  const response = await page.request.get(pdfUrl.href);
-  if (!response.ok() || new URL(response.url()).origin !== issuer.base) {
+  let response = await page.request.get(pdfUrl.href, { maxRedirects: 0 });
+  if (response.status() === 302) {
+    const destination = new URL(response.headers().location, pdfUrl);
+    if (destination.origin !== SMARTGOV_DOCUMENT_ORIGIN) {
+      throw new Error("Unexpected official SmartGov document storage for " + number);
+    }
+    try {
+      response = await page.request.get(destination.href, { maxRedirects: 0 });
+    } catch {
+      throw new Error("Official SmartGov permit PDF download failed for " + number);
+    }
+  }
+  if (!response.ok()) {
     throw new Error("Official SmartGov permit PDF unavailable for " + number);
   }
   const pdf = await response.body();

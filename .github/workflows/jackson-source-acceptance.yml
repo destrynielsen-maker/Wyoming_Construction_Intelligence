@@ -71,7 +71,13 @@ jobs:
               after = load_permits(history)
               current_rss = rss_ids(root / 'public/feeds')
               assert set(before) <= set(after)
-              assert all(p.to_dict() == after[k].to_dict() for k,p in before.items())
+              refreshed = {row.key for row in observed.permits}
+              for key, permit in before.items():
+                  previous = permit.to_dict()
+                  current = after[key].to_dict()
+                  if key in refreshed:
+                      current['last_seen_at'] = previous['last_seen_at']
+                  assert previous == current, key
               assert all(guids <= current_rss[feed] for feed,guids in previous_rss.items())
               assert all(row.key in after for row in observed.permits)
               print(json.dumps({'accepted':len(controls), 'last_issue':max(p.issued_date for p in observed.permits),
@@ -96,6 +102,7 @@ jobs:
 
           observed = TETON_COUNTY_WY.collect()
           controls = {p.permit_number: p for p in observed.permits}
+          assert controls['BDR2026-0081'].issued_date == '2026-10-19'
           assert controls['BDR2026-0113'].issued_date == '2026-11-06'
           assert controls['BDR2026-0116'].issued_date == '2026-11-24'
           assert {'BDR2026-0103', 'BDR2026-0117', 'BDR2026-0126'}.isdisjoint(controls)
