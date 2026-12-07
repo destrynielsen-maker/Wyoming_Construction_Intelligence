@@ -4,11 +4,8 @@ import unittest
 from unittest.mock import patch
 
 from wyoming_permits.classify import classify_permit
-from wyoming_permits.collectors.smartgov_issued import SmartGovIssuedCollector, TOWN_OF_JACKSON
-
-
-TETON_COUNTY_WY = SmartGovIssuedCollector(
-    "Teton County", "county", "co-teton-wy.smartgovcommunity.com"
+from wyoming_permits.collectors.smartgov_issued import (
+    COUNTY_MIXED_RESIDENTIAL_TYPE, TETON_COUNTY_WY, TOWN_OF_JACKSON,
 )
 
 
@@ -56,6 +53,43 @@ class WyomingSmartGovIssuedTests(unittest.TestCase):
         self.assertEqual(town.classification, "RESIDENTIAL")
         self.assertEqual(town.score, 0)
         self.assertFalse(county.qualifies)
+
+    @patch("wyoming_permits.collectors.smartgov_issued.pdfplumber.open")
+    def test_county_requires_scope_beyond_mixed_native_case_type(self, open_pdf):
+        row = {
+            **self.row(TETON_COUNTY_WY, "BDR2026-0116", "2026-11-24"),
+            "permitType": COUNTY_MIXED_RESIDENTIAL_TYPE,
+            "pdfBase64": "JVBERi0=",
+            "pdfUrl": "https://co-teton-wy.smartgovcommunity.com/Blob/example",
+        }
+        page = open_pdf.return_value.__enter__.return_value.pages.__getitem__.return_value
+        cases = (
+            ("New SFD appx 9900 SF gross. Existing home to be demolished.", [], True),
+            ("Residential | New construction", ["RPM new SFD"], True),
+            ("Residential | New construction", [], False),
+            ("Residential Construction", ["Single-family dwelling"], False),
+            ("Small shop for personal use 2555 sf", [], False),
+            ("Remodel kitchen and bathroom", ["Single-family dwelling"], False),
+            ("New home addition", [], False),
+        )
+        for description, structures, accepted in cases:
+            with self.subTest(description=description, structures=structures):
+                page.extract_text.return_value = (
+                    "Building Permit Teton County, Wyoming\n"
+                    f"{row['number']} {row['permitType']}\nPROJECT DESCRIPTION: {description}"
+                )
+                permits, note = TETON_COUNTY_WY._county_permits([
+                    {**row, "structureDescriptions": structures},
+                    {"permitType": row["permitType"], "issueUnverified": True},
+                    {"permitType": row["permitType"]},
+                ])
+                self.assertIn("1 without a public permit document", note)
+                self.assertIn("1 without a reconciled issue date", note)
+                self.assertEqual(len(permits), int(accepted))
+                if accepted:
+                    permit = classify_permit(permits[0])
+                    self.assertEqual((permit.classification, permit.issued_date), ("SINGLE_FAMILY", "2026-11-24"))
+                    self.assertEqual(permit.raw["official_permit_pdf"], row["pdfUrl"])
 
 
 if __name__ == "__main__":

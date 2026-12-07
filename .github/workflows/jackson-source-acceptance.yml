@@ -1,4 +1,4 @@
-name: Town of Jackson issued source check (no deployment)
+name: Wyoming SmartGov issued source check (no deployment)
 on:
   pull_request:
     branches: [main]
@@ -12,9 +12,9 @@ permissions:
   contents: read
 jobs:
   source:
-    if: github.head_ref == 'collector/jackson-teton-issued' && github.event.pull_request.head.repo.full_name == github.repository
+    if: contains(fromJSON('["collector/jackson-teton-issued","collector/teton-county-issued"]'), github.head_ref) && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,3 +76,69 @@ jobs:
               assert all(row.key in after for row in observed.permits)
               print(json.dumps({'accepted':len(controls), 'last_issue':max(p.issued_date for p in observed.permits),
                                 'history_preserved':len(before),'source':observed.note,'production_writes':0}))
+      - name: Verify County issuance, documented scope, exports and failed-refresh preservation
+        if: github.head_ref == 'collector/teton-county-issued'
+        env:
+          PYTHONPATH: src
+        shell: python
+        run: |
+          import csv
+          import json
+          import shutil
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from unittest.mock import patch
+          from xml.etree import ElementTree
+
+          from wyoming_permits import pipeline
+          from wyoming_permits.collectors import TETON_COUNTY_WY, TOWN_OF_JACKSON
+          from wyoming_permits.storage import load_permits
+
+          observed = TETON_COUNTY_WY.collect()
+          controls = {p.permit_number: p for p in observed.permits}
+          assert controls['BDR2026-0113'].issued_date == '2026-11-06'
+          assert controls['BDR2026-0116'].issued_date == '2026-11-24'
+          assert {'BDR2026-0103', 'BDR2026-0117', 'BDR2026-0126'}.isdisjoint(controls)
+          assert all(p.jurisdiction == TETON_COUNTY_WY.name for p in observed.permits)
+          assert all(permit.raw['official_permit_pdf'].startswith('https://co-teton-wy.smartgovcommunity.com/Blob/')
+                     for permit in controls.values())
+
+          def rss(folder):
+              return {p.name: {item.findtext('guid'): item.findtext('pubDate') for item in ElementTree.parse(p).findall('.//item')}
+                      for p in folder.glob('*.xml')}
+
+          with TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              shutil.copytree('data', root / 'data')
+              shutil.copytree('public', root / 'public')
+              history = root / 'data/permits.json'
+              feeds = root / 'public/feeds'
+              data = root / 'public/data'
+              before = load_permits(history)
+              previous_rss = rss(feeds)
+              with patch.object(pipeline, 'COLLECTORS', [TETON_COUNTY_WY]), patch.object(type(TETON_COUNTY_WY), 'collect', return_value=observed):
+                  pipeline.run(root)
+              after = load_permits(history)
+              active_rss = rss(feeds)
+              assert set(before) <= set(after)
+              assert all(p.to_dict() == after[k].to_dict() for k,p in before.items())
+              assert all(guids.items() <= active_rss[feed].items() for feed,guids in previous_rss.items())
+              expected = {row.permit_number: row.issued_date for row in observed.permits}
+              with (data / 'permits.csv').open(encoding='utf-8', newline='') as f:
+                  csv_dates = {p['permit_number']:p['issued_date'] for p in csv.DictReader(f) if p['jurisdiction'] == TETON_COUNTY_WY.name}
+              json_dates = {p['permit_number']:p['issued_date'] for p in json.loads((data / 'permits.json').read_text())['permits']
+                            if p['jurisdiction'] == TETON_COUNTY_WY.name}
+              assert expected == csv_dates == json_dates
+              county_keys = {row.key for row in observed.permits}
+              assert county_keys <= set(active_rss['single-family.xml'])
+              assert county_keys <= set(active_rss['new-construction.xml'])
+              assert county_keys.isdisjoint(active_rss['commercial.xml'])
+              with patch.object(pipeline, 'COLLECTORS', [TETON_COUNTY_WY]), patch.object(type(TETON_COUNTY_WY), 'collect', side_effect=RuntimeError('County source unavailable')):
+                  failed = pipeline.run(root)['sources'][0]
+              assert failed['technical_status'] == 'error' and failed['cached_records'] == len(expected)
+              assert after.keys() == load_permits(history).keys()
+              assert {key: p.to_dict() for key, p in after.items()} == {key: p.to_dict() for key, p in load_permits(history).items()}
+              assert rss(feeds) == active_rss
+              print(json.dumps({'county_accepted': expected, 'latest_issue': max(expected.values()),
+                                'history_preserved': len(before), 'town_retained': sum(p.jurisdiction == TOWN_OF_JACKSON.name for p in before.values()),
+                                'source': observed.note, 'production_writes': 0}, sort_keys=True))
