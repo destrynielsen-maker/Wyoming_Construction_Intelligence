@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T18:51:00+00:00",
+  "generated_at": "2026-12-07T21:43:55+00:00",
   "builders": [
     {
       "contractor": "Mateosky Construction, Inc",
@@ -48,6 +48,42 @@
         "Town of Jackson"
       ],
       "top_score": 5
+    },
+    {
+      "contractor": "Couloir Construction LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Teton County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "Teton Custom Works",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Teton County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "Two Ocean Builders LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Teton County"
+      ],
+      "top_score": 20
     }
   ]
 }
