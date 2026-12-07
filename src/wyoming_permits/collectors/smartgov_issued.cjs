@@ -5,6 +5,7 @@ const { existsSync } = require("node:fs");
 
 const SEARCH = "/ApplicationPublic/ApplicationSearchAdvanced";
 const DETAIL = "/PermittingPublic/PermitLandingPagePublic/Index/";
+const SMARTGOV_DOCUMENT_ORIGIN = "https://paladin-sg-prod-blobs.s3.amazonaws.com";
 const PRESETS = new Set(["Prior Month", "Last 7 Days", "Last 30 Days", "Last 90 Days"]);
 const ISSUERS = {
   town: {
@@ -19,7 +20,7 @@ const ISSUERS = {
   county: {
     base: "https://co-teton-wy.smartgovcommunity.com",
     title: "Teton County, WY Public Portal",
-    permitTypes: ["Commercial New Construction"],
+    permitTypes: ["Residential New Construction (Includes Remodel and Addition)"],
   },
 };
 
@@ -106,7 +107,9 @@ async function searchCases(page, issuer, permitType, preset) {
 
 async function readDetail(page, issuer, permitType, row, window) {
   const url = issuer.base + DETAIL + row.guid;
-  const response = await page.goto(url, { waitUntil: "networkidle" });
+  const response = await page.goto(url, {
+    waitUntil: issuer === ISSUERS.county ? "domcontentloaded" : "networkidle",
+  });
   if (!response?.ok() || await page.title() !== issuer.title) {
     throw new Error("SmartGov permit detail is unavailable for " + row.number);
   }
@@ -140,10 +143,18 @@ async function readDetail(page, issuer, permitType, row, window) {
   if (!identity.toUpperCase().startsWith(row.number.toUpperCase()) || !typeVerified) {
     throw new Error("SmartGov permit identity or case type changed for " + row.number);
   }
-  const issue = civilDate(data.Issued);
-  if (issue < window.start || issue > window.end || (row.listIssue && civilDate(row.listIssue) !== issue)) {
+  const issue = data.Issued ? civilDate(data.Issued) : null;
+  const issueVerified = issue && issue >= window.start && issue <= window.end &&
+    (!row.listIssue || civilDate(row.listIssue) === issue);
+  if (!issueVerified && issuer === ISSUERS.county) {
+    return { number: row.number, permitType, sourceUrl: url, issueUnverified: true };
+  }
+  if (!issueVerified) {
     throw new Error("SmartGov did not reconcile the issue date for " + row.number);
   }
+  const countyEvidence = issuer === ISSUERS.county
+    ? await countyPermitEvidence(page, issuer, row.number)
+    : {};
   return {
     number: row.number,
     issue,
@@ -155,7 +166,48 @@ async function readDetail(page, issuer, permitType, row, window) {
     contractor: data.contractor || null,
     project: data["Project Name"] || null,
     description: data.Description || data["Description of Work"] || null,
+    ...countyEvidence,
   };
+}
+
+async function countyPermitEvidence(page, issuer, number) {
+  const notes = page.locator("#section_NotesSection");
+  if (!await notes.count()) return {};
+  await notes.click();
+  const link = notes.locator("..").locator('a[href^="/Blob/"]').getByText(number + ".pdf", { exact: true });
+  const count = await link.count();
+  if (!count) return {};
+  if (count !== 1) throw new Error("Ambiguous official SmartGov permit PDF for " + number);
+  const pdfUrl = new URL(await link.getAttribute("href"), issuer.base);
+  if (pdfUrl.origin !== issuer.base || !/^\/Blob\/[a-f0-9-]{36}$/i.test(pdfUrl.pathname)) {
+    throw new Error("Unexpected official SmartGov permit PDF link for " + number);
+  }
+  let response = await page.request.get(pdfUrl.href, { maxRedirects: 0 });
+  if (response.status() === 302) {
+    const destination = new URL(response.headers().location, pdfUrl);
+    if (destination.origin !== SMARTGOV_DOCUMENT_ORIGIN) {
+      throw new Error("Unexpected official SmartGov document storage for " + number);
+    }
+    try {
+      response = await page.request.get(destination.href, { maxRedirects: 0 });
+    } catch {
+      throw new Error("Official SmartGov permit PDF download failed for " + number);
+    }
+  }
+  if (!response.ok()) {
+    throw new Error("Official SmartGov permit PDF unavailable for " + number);
+  }
+  const pdf = await response.body();
+  if (pdf.length > 2_000_000 || pdf.subarray(0, 5).toString() !== "%PDF-") {
+    throw new Error("Unexpected official SmartGov permit document for " + number);
+  }
+  const structures = page.locator("#section_StructuresSection");
+  let structureDescriptions = [];
+  if (await structures.count()) {
+    await structures.click();
+    structureDescriptions = await structures.locator("..").locator("table tbody tr td:first-child").allTextContents();
+  }
+  return { pdfUrl: pdfUrl.href, pdfBase64: pdf.toString("base64"), structureDescriptions };
 }
 
 function chromePath() {

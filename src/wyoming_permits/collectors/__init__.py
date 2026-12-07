@@ -1,6 +1,6 @@
 from .casper import CasperCollector
 from .gillette import GilletteCollector
 from .laramie_county_current import LaramieCountyCurrentCollector
-from .smartgov_issued import TOWN_OF_JACKSON
+from .smartgov_issued import TETON_COUNTY_WY, TOWN_OF_JACKSON
 
-COLLECTORS = [LaramieCountyCurrentCollector(), TOWN_OF_JACKSON, GilletteCollector(), CasperCollector()]
+COLLECTORS = [LaramieCountyCurrentCollector(), TOWN_OF_JACKSON, TETON_COUNTY_WY, GilletteCollector(), CasperCollector()]

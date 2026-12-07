@@ -9,6 +9,8 @@ window.PermitDashboardConfig = Object.freeze({
         url.searchParams.has('where')) return url.href;
     if (url.hostname === 'twn-jackson-wy.smartgovcommunity.com' &&
         route.startsWith('/permittingpublic/permitlandingpagepublic/index/')) return url.href;
+    if (url.hostname === 'co-teton-wy.smartgovcommunity.com' && url.protocol === 'https:' &&
+        route.startsWith('/permittingpublic/permitlandingpagepublic/index/')) return url.href;
     return '';
   }
 });

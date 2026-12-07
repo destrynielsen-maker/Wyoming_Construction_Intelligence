@@ -40,7 +40,9 @@ Run the read-only guest check with Playwright 1.62.1 and system Chrome available
 node src/wyoming_permits/collectors/smartgov_issued.cjs town "Prior Month"
 ```
 
-Teton County is a separate issuing authority with public record lookup. Its official commercial-new code included a building addition and renovation in the November result, so its current progress remains lookup-only for the issued new-building feed. [County issued record example](https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112) · [County report scope control](https://www.tetoncountywy.gov/ArchiveCenter/ViewFile/Item/781)
+### Teton County
+
+The county collector covers new principal single-family dwellings issued in the 90-day public SmartGov window. It checks every candidate in the county's mixed residential case type and requires both a reconciled issue date and positive scope evidence from the official permit PDF in Notes. A generic new-residential description also requires a public Structures entry identifying a new principal dwelling. Candidates without a reconciled issue date or sufficient scope evidence are counted in source health. County commercial and multifamily issuance remain outside this collector. [County guest search](https://co-teton-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced) · [BDR2026-0116 issued Nov. 24](https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112)
 
 ### City of Gillette
 
