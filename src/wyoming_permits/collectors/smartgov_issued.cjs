@@ -106,7 +106,9 @@ async function searchCases(page, issuer, permitType, preset) {
 
 async function readDetail(page, issuer, permitType, row, window) {
   const url = issuer.base + DETAIL + row.guid;
-  const response = await page.goto(url, { waitUntil: "networkidle" });
+  const response = await page.goto(url, {
+    waitUntil: issuer === ISSUERS.county ? "domcontentloaded" : "networkidle",
+  });
   if (!response?.ok() || await page.title() !== issuer.title) {
     throw new Error("SmartGov permit detail is unavailable for " + row.number);
   }
@@ -171,7 +173,7 @@ async function countyPermitEvidence(page, issuer, number) {
   const notes = page.locator("#section_NotesSection");
   if (!await notes.count()) return {};
   await notes.click();
-  const link = page.getByRole("link", { name: number + ".pdf", exact: true });
+  const link = notes.locator("..").locator('a[href^="/Blob/"]').getByText(number + ".pdf", { exact: true });
   const count = await link.count();
   if (!count) return {};
   if (count !== 1) throw new Error("Ambiguous official SmartGov permit PDF for " + number);
