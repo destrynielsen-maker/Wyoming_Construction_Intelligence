@@ -12,6 +12,7 @@ class CollectionResult:
     permits: list[Permit]
     source_url: str
     note: str = ""
+    partial: bool = False
 
 class Collector(Protocol):
     name: str

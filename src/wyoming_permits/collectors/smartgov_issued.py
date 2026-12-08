@@ -160,3 +160,8 @@ TOWN_OF_JACKSON = SmartGovIssuedCollector(
 TETON_COUNTY_WY = SmartGovIssuedCollector(
     "Teton County", "county", "co-teton-wy.smartgovcommunity.com"
 )
+
+
+LARAMIE_COUNTY_WY = SmartGovIssuedCollector(
+    "Laramie County", "laramie", "co-laramie-wy.smartgovcommunity.com", freshness_days=45
+)

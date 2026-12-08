@@ -17,6 +17,11 @@ const ISSUERS = {
       "B-Commercial New Construction",
     ],
   },
+  laramie: {
+    base: "https://co-laramie-wy.smartgovcommunity.com",
+    title: "Laramie County, WY Public Portal",
+    permitTypes: ["Residential New Single Family Permit", "Commercial New Construction"],
+  },
   county: {
     base: "https://co-teton-wy.smartgovcommunity.com",
     title: "Teton County, WY Public Portal",

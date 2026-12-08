@@ -26,6 +26,8 @@ Laramie County Planning & Development publishes official monthly permit reports 
 The collector discovers current-year monthly reports from the official county page, uses verified direct report URLs as fallback, and validates each PDF contains the expected Laramie County identity before accepting any records.
 
 
+Laramie County supplements its official monthly Building Permits Issued reports with the county's public SmartGov issuance search. The rolling 90-day search verifies each permit's official issue date and is limited to new single-family and commercial building case types. Source health identifies which route failed when the other succeeds. Monthly report history keeps its existing IDs, issue dates and valuations. County issuance is separate from the City of Cheyenne and the City of Laramie.
+
 ### Town of Jackson
 
 The Town collector uses the official signed-out SmartGov issue-date search. It selects exact commercial-new and residential-new building case types, reconciles the number of unique permit IDs across all results pages, and checks the separate Issued field on each public detail page. Finaled or closed records require the same verified issue date. This search is independent of the oversized annual-report PDF route. [Town guest search](https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced)
