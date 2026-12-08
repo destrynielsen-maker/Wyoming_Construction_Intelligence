@@ -1,0 +1,139 @@
+name: Cody Cityworks issued-source check (no deployment)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/wyoming_permits/collectors/cody.py'
+      - 'src/wyoming_permits/collectors/__init__.py'
+      - 'tests/test_cody.py'
+      - 'public/assets/dashboard-state.js'
+      - '.github/workflows/cody-source-acceptance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    if: github.head_ref == 'collector/cody-official-issued' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Use existing Wyoming collector dependencies and run repository tests
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+      - name: Verify the dashboard allows only exact City of Cody evidence
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          global.window = {};
+          require('./public/assets/dashboard-state.js');
+          const evidence = window.PermitDashboardConfig.evidence;
+          const route = 'https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query';
+          const link = new URL(route + '?where=CaseNumber+%3D+%27BLD2026-0160%27&f=pjson');
+          assert.equal(evidence(link), link.href);
+          assert.equal(evidence(new URL(route + '?where=1%3D1')), '');
+          assert.equal(evidence(new URL(link.href.replace('CLIENT_CodyWY', 'CLIENT_OtherCity'))), '');
+          assert.equal(evidence(new URL(link.href.replace('https:', 'http:'))), '');
+          NODE
+      - name: Reconcile closed source windows, replay and verify issued exports
+        env:
+          PYTHONPATH: src
+        shell: python
+        run: |
+          import csv
+          from datetime import date
+          import json
+          from pathlib import Path
+          import shutil
+          from tempfile import TemporaryDirectory
+          from unittest.mock import patch
+          from xml.etree import ElementTree
+
+          from wyoming_permits import pipeline
+          from wyoming_permits.collectors.cody import CodyCollector
+          from wyoming_permits.storage import load_permits
+
+          collector = CodyCollector()
+          oct = collector.collect(today=date(2026, 10, 31), start=date(2026, 10, 1))
+          nov = collector.collect(today=date(2026, 11, 30), start=date(2026, 11, 1))
+          assert '75 unique issued Cityworks records' in oct.note
+          assert '85 unique issued Cityworks records' in nov.note
+          assert {p.permit_number: p.issued_date for p in oct.permits} == {'BLD2026-0112': '2026-10-12'}
+          assert {p.permit_number: p.issued_date for p in nov.permits} == {
+              'BLD2026-0088': '2026-11-03', 'BLD2026-0150': '2026-11-19',
+          }
+
+          expected = {
+              'BLD2026-0116': '2026-09-24', 'BLD2026-0112': '2026-10-12',
+              'BLD2026-0088': '2026-11-03', 'BLD2026-0150': '2026-11-19',
+              'BLD2026-0160': '2026-12-08',
+          }
+          observed = collector.collect(today=date(2026, 12, 8), start=date(2026, 9, 10))
+          repeated = collector.collect(today=date(2026, 12, 8), start=date(2026, 9, 10))
+          assert {p.permit_number: p.issued_date for p in observed.permits} == expected
+          assert observed == repeated
+          assert all(p.jurisdiction == 'Cody' and p.valuation is None and p.contractor is None
+                     for p in observed.permits)
+
+          def rss(folder):
+              return {file.name: {item.findtext('guid'): item.findtext('pubDate')
+                                  for item in ElementTree.parse(file).findall('.//item')}
+                      for file in folder.glob('*.xml')}
+
+          def export_rows(folder):
+              rows = json.loads((folder / 'permits.json').read_text())['permits']
+              with (folder / 'permits.csv').open(encoding='utf-8', newline='') as source:
+                  table = list(csv.DictReader(source))
+              fields = ('permit_number', 'issued_date', 'classification', 'source_url')
+              return [{p['permit_number']: tuple(p[f] for f in fields)
+                       for p in export if p['jurisdiction'] == 'Cody'} for export in (rows, table)]
+
+          with TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              shutil.copytree('data', root / 'data')
+              shutil.copytree('public', root / 'public')
+              history, feeds = root / 'data/permits.json', root / 'public/feeds'
+              before, old_rss = load_permits(history), rss(feeds)
+              with patch.object(pipeline, 'COLLECTORS', [collector]):
+                  with patch.object(collector, 'collect', return_value=observed):
+                      successful = pipeline.run(root)['sources'][0]
+                      first = load_permits(history)
+                      replayed = pipeline.run(root)['sources'][0]
+                      after = load_permits(history)
+                  assert after.keys() == first.keys() == before.keys() | {p.key for p in observed.permits}
+                  assert all(after[k].to_dict() == old.to_dict() for k, old in before.items())
+                  assert successful['qualifying_records'] == len(expected)
+                  exports = export_rows(root / 'public/data')
+                  assert exports[0] == exports[1]
+                  assert {p[0]: p[1] for p in exports[0].values()} == expected
+                  active_rss = rss(feeds)
+                  assert old_rss.keys() == active_rss.keys()
+                  for name, old in old_rss.items():
+                      assert all(old[k] == active_rss[name][k] for k in old.keys() & active_rss[name].keys())
+                      if old.keys() - active_rss[name].keys():
+                          assert len(active_rss[name]) == 250
+                          assert active_rss[name].keys() - old.keys() <= {p.key for p in observed.permits}
+                  cody = {p.key: after[p.key].classification for p in observed.permits}
+                  assert sum(v == 'SINGLE_FAMILY' for v in cody.values()) == 4
+                  assert sum(v == 'COMMERCIAL' for v in cody.values()) == 1
+                  assert cody.keys() <= active_rss['new-construction.xml'].keys()
+                  for classification, feed in (('SINGLE_FAMILY','single-family.xml'), ('COMMERCIAL','commercial.xml')):
+                      assert {k for k, v in cody.items() if v == classification} == cody.keys() & active_rss[feed].keys()
+                  with patch.object(collector, 'collect', side_effect=RuntimeError('Cody source unavailable')):
+                      failed = pipeline.run(root)['sources'][0]
+                  assert failed['technical_status'] == 'error' and failed['cached_qualifying_records'] == len(expected)
+                  assert failed['last_success_at'] == replayed['last_success_at']
+                  assert load_permits(history) == after and rss(feeds) == active_rss
+                  assert export_rows(root / 'public/data') == exports
+                  print(json.dumps({'accepted': expected, 'source': observed.note,
+                                    'history_preserved': len(before), 'production_writes': 0}))
