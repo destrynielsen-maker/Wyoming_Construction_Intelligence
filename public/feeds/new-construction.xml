@@ -5,6 +5,21 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|cody|bld2026-0160</guid>
+      <title>[Cody] Singling Lark Spec House</title>
+      <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0160%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLD2026-0160
+Issued: 2026-12-08
+Address: 2544 Singing Lark Court, Cody, Wyoming 82414
+Owner: 
+Contractor: 
+Valuation: 
+Units: 1</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|teton county|bdr2026-0116</guid>
       <title>[Teton County] 2205 N NOWLIN TRAIL, JACKSON, WY 83001</title>
       <link>https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112</link>
@@ -77,6 +92,21 @@ Owner:
 Contractor: 
 Valuation: 
 Units: </description>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|cody|bld2026-0150</guid>
+      <title>[Cody] Habitat 5 New single-family dwelling</title>
+      <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0150%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLD2026-0150
+Issued: 2026-11-19
+Address: 2719 New Hope Dr, Cody, Wyoming, 82414
+Owner: 
+Contractor: 
+Valuation: 
+Units: 1</description>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -243,6 +273,21 @@ Contractor: Teton Custom Works
 Valuation: 
 Units: </description>
       <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|cody|bld2026-0088</guid>
+      <title>[Cody] Essential Fuels #6 Cody - New Build</title>
+      <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0088%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
+      <description>Category: COMMERCIAL
+Score: 30
+Permit: BLD2026-0088
+Issued: 2026-11-03
+Address: 3120 30th St., Cody WY 82414
+Owner: 
+Contractor: 
+Valuation: 
+Units: </description>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <guid isPermaLink="false">WY|laramie county|bp-26-01071</guid>
@@ -513,6 +558,21 @@ Contractor:
 Valuation: 304200.0
 Units: </description>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|cody|bld2026-0112</guid>
+      <title>[Cody] Residential House</title>
+      <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0112%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLD2026-0112
+Issued: 2026-10-12
+Address: 1134 15th Street, Cody, Wyoming, 82414
+Owner: 
+Contractor: 
+Valuation: 
+Units: 1</description>
+      <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <guid isPermaLink="false">WY|laramie county|bp-26-00990</guid>
@@ -796,6 +856,21 @@ Address: 90  ROYAL CIR
 Owner: 
 Contractor: 
 Valuation: 474000.0
+Units: 1</description>
+      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|cody|bld2026-0116</guid>
+      <title>[Cody] Luanna House</title>
+      <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0116%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLD2026-0116
+Issued: 2026-09-24
+Address: 2550 Singing Lark Ct, Cody, Wyoming, 82414
+Owner: 
+Contractor: 
+Valuation: 
 Units: 1</description>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
     </item>
@@ -3678,36 +3753,6 @@ Contractor:
 Valuation: 255048.0
 Units: </description>
       <pubDate>Tue, 13 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-25-01341</guid>
-      <title>[Laramie County] RESIDENTIAL NEW SINGLE FAMILY</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: SINGLE_FAMILY
-Score: 15
-Permit: BP-25-01341
-Issued: 2026-01-06
-Address: 4113 DEREK CT
-Owner: 
-Contractor: 
-Valuation: 103360.0
-Units: </description>
-      <pubDate>Tue, 06 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-25-01340</guid>
-      <title>[Laramie County] RESIDENTIAL NEW SINGLE FAMILY</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: SINGLE_FAMILY
-Score: 15
-Permit: BP-25-01340
-Issued: 2026-01-06
-Address: 1222 SOUTH CAROLINA RD
-Owner: 
-Contractor: 
-Valuation: 136095.0
-Units: </description>
-      <pubDate>Tue, 06 Jan 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
