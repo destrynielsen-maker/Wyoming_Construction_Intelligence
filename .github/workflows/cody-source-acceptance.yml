@@ -7,6 +7,7 @@ on:
       - 'src/wyoming_permits/collectors/cody.py'
       - 'src/wyoming_permits/collectors/__init__.py'
       - 'tests/test_cody.py'
+      - 'public/assets/dashboard-state.js'
       - '.github/workflows/cody-source-acceptance.yml'
 
 permissions:
@@ -30,6 +31,20 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m unittest discover -s tests -v
+      - name: Verify the dashboard allows only exact City of Cody evidence
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          global.window = {};
+          require('./public/assets/dashboard-state.js');
+          const evidence = window.PermitDashboardConfig.evidence;
+          const route = 'https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query';
+          const link = new URL(route + '?where=CaseNumber+%3D+%27BLD2026-0160%27&f=pjson');
+          assert.equal(evidence(link), link.href);
+          assert.equal(evidence(new URL(route + '?where=1%3D1')), '');
+          assert.equal(evidence(new URL(link.href.replace('CLIENT_CodyWY', 'CLIENT_OtherCity'))), '');
+          assert.equal(evidence(new URL(link.href.replace('https:', 'http:'))), '');
+          NODE
       - name: Reconcile closed source windows, replay and verify issued exports
         env:
           PYTHONPATH: src
