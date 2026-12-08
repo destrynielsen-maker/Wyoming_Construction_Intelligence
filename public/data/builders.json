@@ -1,45 +1,9 @@
 {
-  "generated_at": "2026-12-07T21:43:55+00:00",
+  "generated_at": "2026-12-08T00:54:09+00:00",
   "builders": [
     {
       "contractor": "Mateosky Construction, Inc",
       "permits_90d": 2,
-      "single_family": 0,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 0,
-      "jurisdictions": [
-        "Town of Jackson"
-      ],
-      "top_score": 5
-    },
-    {
-      "contractor": "Jackson Hole Contracting, Inc",
-      "permits_90d": 1,
-      "single_family": 0,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 0,
-      "jurisdictions": [
-        "Town of Jackson"
-      ],
-      "top_score": 5
-    },
-    {
-      "contractor": "TKG Construction, LLC",
-      "permits_90d": 1,
-      "single_family": 0,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 0,
-      "jurisdictions": [
-        "Town of Jackson"
-      ],
-      "top_score": 5
-    },
-    {
-      "contractor": "Ponderosa Builders, LLC",
-      "permits_90d": 1,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 0,
@@ -74,6 +38,30 @@
       "top_score": 20
     },
     {
+      "contractor": "Jackson Hole Contracting, Inc",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
+    },
+    {
+      "contractor": "TKG Construction, LLC",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
+    },
+    {
       "contractor": "Two Ocean Builders LLC",
       "permits_90d": 1,
       "single_family": 1,
@@ -84,6 +72,18 @@
         "Teton County"
       ],
       "top_score": 20
+    },
+    {
+      "contractor": "Ponderosa Builders, LLC",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Town of Jackson"
+      ],
+      "top_score": 5
     }
   ]
 }

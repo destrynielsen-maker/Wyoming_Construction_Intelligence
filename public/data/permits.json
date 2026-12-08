@@ -1,6 +1,37 @@
 {
-  "generated_at": "2026-12-07T21:43:55+00:00",
+  "generated_at": "2026-12-08T00:54:09+00:00",
   "permits": [
+    {
+      "state": "WY",
+      "jurisdiction": "Teton County",
+      "permit_number": "BDR2026-0116",
+      "issued_date": "2026-11-24",
+      "permit_type": "New single-family dwelling",
+      "building_use": null,
+      "project_name": null,
+      "address": "2205 N NOWLIN TRAIL, JACKSON, WY 83001",
+      "units": null,
+      "valuation": null,
+      "contractor": "Couloir Construction LLC",
+      "owner": null,
+      "status": "Issued",
+      "source_name": "Teton County",
+      "source_url": "https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112",
+      "raw": {
+        "description": "New single-family dwelling",
+        "official_issue_date": "2026-11-24",
+        "list_issue_date": "2026-11-24",
+        "official_case_type": "Residential New Construction (Includes Remodel and Addition)",
+        "official_scope_excerpt": "New SFD appx 9900 SF gross",
+        "official_permit_pdf": "https://co-teton-wy.smartgovcommunity.com/Blob/cfec17ce-a9f0-447f-92e2-b50c016c1155"
+      },
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 20,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-07T21:43:55+00:00",
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
+    },
     {
       "state": "WY",
       "jurisdiction": "Casper",
@@ -28,7 +59,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -55,7 +86,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -82,7 +113,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -111,7 +142,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -140,7 +171,7 @@
       "score": 5,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T21:58:01+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -169,7 +200,7 @@
       "score": 5,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T21:58:01+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -198,7 +229,38 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
+    },
+    {
+      "state": "WY",
+      "jurisdiction": "Teton County",
+      "permit_number": "BDR2026-0113",
+      "issued_date": "2026-11-06",
+      "permit_type": "New single-family dwelling",
+      "building_use": null,
+      "project_name": null,
+      "address": "3280 N TETON PINES DRIVE, WILSON, WY 83014",
+      "units": null,
+      "valuation": null,
+      "contractor": "Teton Custom Works",
+      "owner": null,
+      "status": "Issued",
+      "source_name": "Teton County",
+      "source_url": "https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/8ebfa171-d73c-4dad-a088-b47a011fea29",
+      "raw": {
+        "description": "New single-family dwelling",
+        "official_issue_date": "2026-11-06",
+        "list_issue_date": "2026-11-06",
+        "official_case_type": "Residential New Construction (Includes Remodel and Addition)",
+        "official_scope_excerpt": "Residential | New construction",
+        "official_permit_pdf": "https://co-teton-wy.smartgovcommunity.com/Blob/c24121fa-375d-45eb-b2c7-b4fa00fdad48"
+      },
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 20,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-07T21:43:55+00:00",
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -227,7 +289,7 @@
       "score": 5,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T21:58:01+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -418,7 +480,7 @@
       "score": 5,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T21:58:01+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -526,7 +588,38 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
+    },
+    {
+      "state": "WY",
+      "jurisdiction": "Teton County",
+      "permit_number": "BDR2026-0081",
+      "issued_date": "2026-10-19",
+      "permit_type": "New single-family dwelling",
+      "building_use": null,
+      "project_name": null,
+      "address": "5175 SHOSHONE DRIVE, WILSON, WY 83014",
+      "units": null,
+      "valuation": null,
+      "contractor": "Two Ocean Builders LLC",
+      "owner": null,
+      "status": "Issued",
+      "source_name": "Teton County",
+      "source_url": "https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6a92b726-9cee-4cbf-9cac-b44701219435",
+      "raw": {
+        "description": "New single-family dwelling",
+        "official_issue_date": "2026-10-19",
+        "list_issue_date": "2026-10-19",
+        "official_case_type": "Residential New Construction (Includes Remodel and Addition)",
+        "official_scope_excerpt": "building permit for a new single-family residence",
+        "official_permit_pdf": "https://co-teton-wy.smartgovcommunity.com/Blob/20bb2dda-9ad4-4191-98d0-b4e8014ed5e9"
+      },
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 20,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-07T21:43:55+00:00",
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -607,7 +700,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -715,7 +808,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -850,7 +943,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -1014,7 +1107,7 @@
       "score": 5,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T21:58:01+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -1041,7 +1134,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -1149,7 +1242,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -1203,7 +1296,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
+      "last_seen_at": "2026-12-08T00:54:09+00:00"
     },
     {
       "state": "WY",
@@ -6387,99 +6480,6 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-08-24T20:07:16+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
-    },
-    {
-      "state": "WY",
-      "jurisdiction": "Teton County",
-      "permit_number": "BDR2026-0116",
-      "issued_date": "2026-11-24",
-      "permit_type": "New single-family dwelling",
-      "building_use": null,
-      "project_name": null,
-      "address": "2205 N NOWLIN TRAIL, JACKSON, WY 83001",
-      "units": null,
-      "valuation": null,
-      "contractor": "Couloir Construction LLC",
-      "owner": null,
-      "status": "Issued",
-      "source_name": "Teton County",
-      "source_url": "https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112",
-      "raw": {
-        "description": "New single-family dwelling",
-        "official_issue_date": "2026-11-24",
-        "list_issue_date": "2026-11-24",
-        "official_case_type": "Residential New Construction (Includes Remodel and Addition)",
-        "official_scope_excerpt": "New SFD appx 9900 SF gross",
-        "official_permit_pdf": "https://co-teton-wy.smartgovcommunity.com/Blob/cfec17ce-a9f0-447f-92e2-b50c016c1155"
-      },
-      "classification": "SINGLE_FAMILY",
-      "qualifies": true,
-      "score": 20,
-      "new_construction_confidence": "HIGH",
-      "first_seen_at": "2026-12-07T21:43:55+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
-    },
-    {
-      "state": "WY",
-      "jurisdiction": "Teton County",
-      "permit_number": "BDR2026-0113",
-      "issued_date": "2026-11-06",
-      "permit_type": "New single-family dwelling",
-      "building_use": null,
-      "project_name": null,
-      "address": "3280 N TETON PINES DRIVE, WILSON, WY 83014",
-      "units": null,
-      "valuation": null,
-      "contractor": "Teton Custom Works",
-      "owner": null,
-      "status": "Issued",
-      "source_name": "Teton County",
-      "source_url": "https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/8ebfa171-d73c-4dad-a088-b47a011fea29",
-      "raw": {
-        "description": "New single-family dwelling",
-        "official_issue_date": "2026-11-06",
-        "list_issue_date": "2026-11-06",
-        "official_case_type": "Residential New Construction (Includes Remodel and Addition)",
-        "official_scope_excerpt": "Residential | New construction",
-        "official_permit_pdf": "https://co-teton-wy.smartgovcommunity.com/Blob/c24121fa-375d-45eb-b2c7-b4fa00fdad48"
-      },
-      "classification": "SINGLE_FAMILY",
-      "qualifies": true,
-      "score": 20,
-      "new_construction_confidence": "HIGH",
-      "first_seen_at": "2026-12-07T21:43:55+00:00",
-      "last_seen_at": "2026-12-07T21:43:55+00:00"
-    },
-    {
-      "state": "WY",
-      "jurisdiction": "Teton County",
-      "permit_number": "BDR2026-0081",
-      "issued_date": "2026-10-19",
-      "permit_type": "New single-family dwelling",
-      "building_use": null,
-      "project_name": null,
-      "address": "5175 SHOSHONE DRIVE, WILSON, WY 83014",
-      "units": null,
-      "valuation": null,
-      "contractor": "Two Ocean Builders LLC",
-      "owner": null,
-      "status": "Issued",
-      "source_name": "Teton County",
-      "source_url": "https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6a92b726-9cee-4cbf-9cac-b44701219435",
-      "raw": {
-        "description": "New single-family dwelling",
-        "official_issue_date": "2026-10-19",
-        "list_issue_date": "2026-10-19",
-        "official_case_type": "Residential New Construction (Includes Remodel and Addition)",
-        "official_scope_excerpt": "building permit for a new single-family residence",
-        "official_permit_pdf": "https://co-teton-wy.smartgovcommunity.com/Blob/20bb2dda-9ad4-4191-98d0-b4e8014ed5e9"
-      },
-      "classification": "SINGLE_FAMILY",
-      "qualifies": true,
-      "score": 20,
-      "new_construction_confidence": "HIGH",
-      "first_seen_at": "2026-12-07T21:43:55+00:00",
       "last_seen_at": "2026-12-07T21:43:55+00:00"
     }
   ]
