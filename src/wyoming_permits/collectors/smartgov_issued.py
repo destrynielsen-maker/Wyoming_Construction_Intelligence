@@ -44,7 +44,7 @@ class SmartGovIssuedCollector:
             ["node", str(RUNNER), self.tenant, preset],
             capture_output=True,
             check=False,
-            timeout=335 if self.tenant == "county" else 210,
+            timeout=335 if self.tenant in {"county", "laramie"} else 210,
             text=True,
             encoding="utf-8",
         )

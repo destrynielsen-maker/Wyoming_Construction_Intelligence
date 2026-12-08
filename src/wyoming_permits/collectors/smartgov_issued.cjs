@@ -112,11 +112,15 @@ async function searchCases(page, issuer, permitType, preset) {
 
 async function readDetail(page, issuer, permitType, row, window) {
   const url = issuer.base + DETAIL + row.guid;
+  const laramie = issuer === ISSUERS.laramie;
   const response = await page.goto(url, {
-    waitUntil: issuer === ISSUERS.county ? "domcontentloaded" : "networkidle",
+    waitUntil: issuer === ISSUERS.county || laramie ? "domcontentloaded" : "networkidle",
   });
   if (!response?.ok() || await page.title() !== issuer.title) {
     throw new Error("SmartGov permit detail is unavailable for " + row.number);
+  }
+  if (laramie) {
+    await page.locator("td").filter({ hasText: /^Record Number$/ }).first().waitFor({ state: "attached", timeout: 15000 });
   }
   const data = await page.locator("table tr").evaluateAll((rows, selectedType) => {
     const text = cell => (cell?.innerText || "").replace(/\s+/g, " ").trim();
