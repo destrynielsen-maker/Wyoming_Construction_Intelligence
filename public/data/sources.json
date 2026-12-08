@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-08T06:50:21+00:00",
+  "generated_at": "2026-12-08T07:03:42+00:00",
   "sources": [
     {
       "source": "Laramie County",
-      "status": "degraded",
-      "technical_status": "partial",
+      "status": "healthy",
+      "technical_status": "ok",
       "freshness_status": "fresh",
-      "volume_status": "unknown",
-      "records_seen": 1088,
-      "qualifying_records": 219,
-      "newest_permit_date": "2026-10-30",
+      "volume_status": "normal",
+      "records_seen": 1096,
+      "qualifying_records": 227,
+      "newest_permit_date": "2026-11-18",
       "oldest_permit_date": "2026-01-05",
-      "days_since_newest_permit": 39,
+      "days_since_newest_permit": 20,
       "freshness_threshold_days": 45,
-      "previous_records_seen": 0,
-      "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-08T06:50:21+00:00",
-      "last_success_at": "2026-12-08T06:50:21+00:00",
+      "previous_records_seen": 1088,
+      "record_count_change_pct": 0.7,
+      "last_attempt_at": "2026-12-08T07:03:42+00:00",
+      "last_success_at": "2026-12-08T07:03:42+00:00",
       "cached_data_available": true,
-      "source_url": "https://www.laramiecountywy.gov/County-Government/County-Departments/Planning-Development",
-      "note": "Official Laramie County monthly Building Permits Issued with Valuations reports (11 reports parsed); 11 fetched through read-only text fallback after direct county download failed County SmartGov refresh failed: SmartGov guest collection failed for Laramie County: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://co-laramie-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/775587a6-a670-4b37-84ca-b4c7011f9259\", waiting until \"networkidle\" Laramie County issues these permits separately from the City of Cheyenne and the City of Laramie."
+      "source_url": "https://co-laramie-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced",
+      "note": "Official Laramie County monthly Building Permits Issued with Valuations reports (11 reports parsed); 11 fetched through read-only text fallback after direct county download failed County SmartGov withheld 1 without a verified jobsite. Official SmartGov issued-date window 2026-09-09 through 2026-12-08. Exact building case types: Residential New Single Family Permit, Commercial New Construction. Official permit detail issue dates verified. Unrelated permit types are outside this scope. Laramie County issues these permits separately from the City of Cheyenne and the City of Laramie."
     },
     {
       "source": "Town of Jackson",
@@ -35,11 +35,11 @@
       "freshness_threshold_days": 30,
       "previous_records_seen": 5,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-08T06:50:21+00:00",
-      "last_success_at": "2026-12-08T06:50:21+00:00",
+      "last_attempt_at": "2026-12-08T07:03:42+00:00",
+      "last_success_at": "2026-12-08T07:03:42+00:00",
       "cached_data_available": true,
       "source_url": "https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced",
-      "note": "Official SmartGov issued-date window 2026-09-08 through 2026-12-07. Exact building case types: B-Residential New Construction, B-Residential new construction under 3001 sf, B-Commercial New Construction. Official permit detail issue dates verified. Unrelated permit types are outside this scope."
+      "note": "Official SmartGov issued-date window 2026-09-09 through 2026-12-08. Exact building case types: B-Residential New Construction, B-Residential new construction under 3001 sf, B-Commercial New Construction. Official permit detail issue dates verified. Unrelated permit types are outside this scope."
     },
     {
       "source": "Teton County",
@@ -55,11 +55,11 @@
       "freshness_threshold_days": 30,
       "previous_records_seen": 3,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-08T06:50:21+00:00",
-      "last_success_at": "2026-12-08T06:50:21+00:00",
+      "last_attempt_at": "2026-12-08T07:03:42+00:00",
+      "last_success_at": "2026-12-08T07:03:42+00:00",
       "cached_data_available": true,
       "source_url": "https://co-teton-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced",
-      "note": "Official SmartGov issued-date window 2026-09-08 through 2026-12-07. Exact building case types: Residential New Construction (Includes Remodel and Addition). Official permit detail issue dates verified. Unrelated permit types are outside this scope. 37 official county candidates, 3 verified new principal single-family dwellings, 27 other or unclear scope, 2 without a public permit document, 5 without a reconciled issue date. County issuance only; the Town of Jackson is a separate issuer."
+      "note": "Official SmartGov issued-date window 2026-09-09 through 2026-12-08. Exact building case types: Residential New Construction (Includes Remodel and Addition). Official permit detail issue dates verified. Unrelated permit types are outside this scope. 36 official county candidates, 3 verified new principal single-family dwellings, 27 other or unclear scope, 2 without a public permit document, 4 without a reconciled issue date. County issuance only; the Town of Jackson is a separate issuer."
     },
     {
       "source": "Gillette",
@@ -75,11 +75,11 @@
       "freshness_threshold_days": 14,
       "previous_records_seen": 9,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-08T06:50:21+00:00",
-      "last_success_at": "2026-12-08T06:50:21+00:00",
+      "last_attempt_at": "2026-12-08T07:03:42+00:00",
+      "last_success_at": "2026-12-08T07:03:42+00:00",
       "cached_data_available": true,
       "source_url": "https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0",
-      "note": "City of Gillette detached single-family homes with Issued status and an official Mountain civil issue date from 2026-09-09 through 2026-12-07. 9 permits reconciled to 9 city GIS records. Manufactured homes, additions, commercial permits and Campbell County permits are outside the scope. Newest permit is 15 days old; threshold is 14 days."
+      "note": "City of Gillette detached single-family homes with Issued status and an official Mountain civil issue date from 2026-09-10 through 2026-12-08. 9 permits reconciled to 9 city GIS records. Manufactured homes, additions, commercial permits and Campbell County permits are outside the scope. Newest permit is 15 days old; threshold is 14 days."
     },
     {
       "source": "Casper",
@@ -95,11 +95,11 @@
       "freshness_threshold_days": 14,
       "previous_records_seen": 3,
       "record_count_change_pct": null,
-      "last_attempt_at": "2026-12-08T06:50:21+00:00",
-      "last_success_at": "2026-12-08T06:50:21+00:00",
+      "last_attempt_at": "2026-12-08T07:03:42+00:00",
+      "last_success_at": "2026-12-08T07:03:42+00:00",
       "cached_data_available": true,
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/search",
-      "note": "City of Casper Building Division issuances. 73 public permit records reconciled from 2026-11-08 through 2026-12-07; 3 issued new single-family homes and new principal commercial buildings collected. Coverage follows the City of Casper permit authority and excludes Natrona County agency records."
+      "note": "City of Casper Building Division issuances. 75 public permit records reconciled from 2026-11-09 through 2026-12-08; 3 issued new single-family homes and new principal commercial buildings collected. Coverage follows the City of Casper permit authority and excludes Natrona County agency records."
     }
   ]
 }

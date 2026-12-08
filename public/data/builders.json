@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:50:21+00:00",
+  "generated_at": "2026-12-08T07:03:42+00:00",
   "builders": [
     {
       "contractor": "Mateosky Construction, Inc",
@@ -84,6 +84,102 @@
         "Town of Jackson"
       ],
       "top_score": 5
+    },
+    {
+      "contractor": "LEANING TREE HOMES / MCCABE PLUMBING / HOMETOWN ELECTRIC LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "OAC Custom Homes Inc. / Borderline Electric LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "HOMESTEAD HOMES LLC / SIMPSON ELECTRIC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "GARCIA CONTRACTING LLC / Moonlight Electric Solutions LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "FRONTIER CONSTRUCTION LLC / Borderline Electric LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "WALDEN ELECTRIC / V&J PLUMBING & HEATING LLC / HOMESTEAD HOMES LLC / ADVANCED COMFORT SOLUTIONS, INC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "CLAYTON HOMES-CHEYENNE / 3TC BUILDERS LLC / BRIAN HOMES CONSTRUCTION",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "PR Builders / ROCKY MTN ELECTRIC LLC",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Laramie County"
+      ],
+      "top_score": 20
     }
   ]
 }
