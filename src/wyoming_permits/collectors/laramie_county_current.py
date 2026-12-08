@@ -3,11 +3,18 @@ from __future__ import annotations
 import html
 import re
 from datetime import date
+from subprocess import TimeoutExpired
 from urllib.parse import urljoin
 
 import requests
 
+from .base import CollectionResult
 from .laramie_county import LaramieCountyCollector
+from .smartgov_issued import LARAMIE_COUNTY_WY
+from ..models import Permit
+
+
+SMARTGOV_SOURCE_NAME = "Laramie County SmartGov"
 
 
 # Jina/read-only renderers may preserve a site's relative href instead of
@@ -51,6 +58,43 @@ class LaramieCountyCurrentCollector(LaramieCountyCollector):
     relative hrefs. The base collector remains responsible for source identity
     validation and permit parsing.
     """
+
+    def collect(self, session: requests.Session | None = None) -> CollectionResult:
+        permits: dict[str, Permit] = {}
+        notes: list[str] = []
+        failures: list[str] = []
+        source_url = self.source_url
+        for name, collect in (
+            ("County monthly reports", super().collect),
+            ("County SmartGov", LARAMIE_COUNTY_WY.collect),
+        ):
+            try:
+                result = collect(session)
+            except (OSError, RuntimeError, ValueError, requests.RequestException, TimeoutExpired) as exc:
+                failures.append(f"{name} refresh failed: {exc}")
+                continue
+            if name == "County SmartGov":
+                source_url = result.source_url
+                usable = [
+                    permit for permit in result.permits
+                    if permit.address.split(",", 1)[0].strip().upper() not in {"", "UNKNOWN", "TBD"}
+                ]
+                missing = len(result.permits) - len(usable)
+                if missing:
+                    notes.append(f"County SmartGov withheld {missing} without a verified jobsite.")
+                result.permits = usable
+                for permit in result.permits:
+                    permit.source_name = SMARTGOV_SOURCE_NAME
+            for permit in result.permits:
+                permits.setdefault(permit.key, permit)
+            notes.append(result.note)
+
+        if len(failures) == 2:
+            raise RuntimeError(" ".join(failures))
+        notes.extend(failures)
+        notes.append("Laramie County issues these permits separately from the City of Cheyenne and the City of Laramie.")
+        return CollectionResult(self.name, list(permits.values()), source_url, " ".join(notes), partial=bool(failures))
+
 
     def discover_report_urls(self, session: requests.Session) -> list[str]:
         discovered = set(super().discover_report_urls(session))

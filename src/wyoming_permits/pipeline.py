@@ -4,6 +4,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from .classify import classify_permit
 from .collectors import COLLECTORS
+from .collectors.laramie_county_current import SMARTGOV_SOURCE_NAME
 from .dashboard import write_public_data
 from .feeds import write_all_feeds
 from .models import Permit
@@ -41,11 +42,14 @@ def _success(result, qualified: int, prev: dict | None, generated: str, today: d
         if drop >= .80: volume = "degraded"
         elif drop >= .50: volume = "warning"
     status = "no_data" if not result.permits else "stale" if freshness == "stale" else "degraded" if volume == "degraded" else "warning" if volume == "warning" else "healthy"
+    partial = getattr(result, "partial", False)
+    if partial:
+        status, volume, change = "degraded", "unknown", None
     notes = [result.note] if result.note else []
     if freshness == "stale": notes.append(f"Newest permit is {age} days old; threshold is {threshold} days.")
     if volume in {"warning", "degraded"} and change is not None: notes.append(f"Record volume changed {change:.1f}% from the previous run.")
     if not result.permits: notes.append("Collector completed but returned zero records.")
-    return {"source": result.source, "status": status, "technical_status": "ok", "freshness_status": freshness, "volume_status": volume, "records_seen": len(result.permits), "qualifying_records": qualified, "newest_permit_date": newest, "oldest_permit_date": oldest, "days_since_newest_permit": age, "freshness_threshold_days": threshold, "previous_records_seen": prev_count, "record_count_change_pct": None if change is None else round(change, 1), "last_attempt_at": generated, "last_success_at": generated, "cached_data_available": bool(result.permits), "source_url": result.source_url, "note": " ".join(notes)}
+    return {"source": result.source, "status": status, "technical_status": "partial" if partial else "ok", "freshness_status": freshness, "volume_status": volume, "records_seen": len(result.permits), "qualifying_records": qualified, "newest_permit_date": newest, "oldest_permit_date": oldest, "days_since_newest_permit": age, "freshness_threshold_days": threshold, "previous_records_seen": prev_count, "record_count_change_pct": None if change is None else round(change, 1), "last_attempt_at": generated, "last_success_at": generated, "cached_data_available": bool(result.permits), "source_url": result.source_url, "note": " ".join(notes)}
 
 def _fail(collector, exc: Exception, prev: dict | None, existing: dict[str, Permit], generated: str, today: date) -> dict:
     cached = [p for p in existing.values() if p.jurisdiction == collector.name]; dates = _dates(cached); newest = max(dates) if dates else (prev or {}).get("newest_permit_date"); threshold = getattr(collector, "freshness_days", 30); age = (today - date.fromisoformat(newest)).days if newest else None; freshness = "fresh" if age is not None and age <= threshold else ("stale" if age is not None else "unknown"); last = (prev or {}).get("last_success_at")
@@ -61,7 +65,15 @@ def run(root: Path) -> dict:
         try:
             result = collector.collect(); total += len(result.permits); qualified = 0
             for p in result.permits:
-                classify_permit(p); qualified += int(p.qualifies); old = existing.get(p.key); p.first_seen_at = old.first_seen_at if old and old.first_seen_at else generated; p.last_seen_at = generated; existing[p.key] = p
+                classify_permit(p)
+                qualified += int(p.qualifies)
+                old = existing.get(p.key)
+                if old and p.source_name == SMARTGOV_SOURCE_NAME and old.source_name != SMARTGOV_SOURCE_NAME:
+                    # The county report carries historical valuations and established publication dates.
+                    continue
+                p.first_seen_at = old.first_seen_at if old and old.first_seen_at else generated
+                p.last_seen_at = generated
+                existing[p.key] = p
             statuses.append(_success(result, qualified, prev, generated, now.date(), getattr(collector, "freshness_days", 30)))
         except Exception as exc: statuses.append(_fail(collector, exc, prev, existing, generated, now.date()))
     permits = list(existing.values())

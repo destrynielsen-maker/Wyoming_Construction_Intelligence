@@ -11,6 +11,8 @@ window.PermitDashboardConfig = Object.freeze({
         route.startsWith('/permittingpublic/permitlandingpagepublic/index/')) return url.href;
     if (url.hostname === 'co-teton-wy.smartgovcommunity.com' && url.protocol === 'https:' &&
         route.startsWith('/permittingpublic/permitlandingpagepublic/index/')) return url.href;
+    if (url.hostname === 'co-laramie-wy.smartgovcommunity.com' && url.protocol === 'https:' &&
+        /^\/permittingpublic\/permitlandingpagepublic\/index\/[a-f0-9-]{36}$/.test(route)) return url.href;
     return '';
   }
 });

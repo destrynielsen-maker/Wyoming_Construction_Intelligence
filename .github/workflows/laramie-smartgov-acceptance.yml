@@ -1,0 +1,115 @@
+name: Laramie County SmartGov acceptance (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/wyoming_permits/collectors/laramie_county_current.py'
+      - 'src/wyoming_permits/collectors/smartgov_issued.*'
+      - 'tests/test_laramie_source_recovery.py'
+      - '.github/workflows/laramie-smartgov-acceptance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the existing public browser and tests
+        run: |
+          command -v google-chrome
+          python -m pip install -r requirements.txt
+          npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
+      - name: Run the existing test suite and Laramie regressions
+        run: python -m unittest discover -s tests -v
+      - name: Verify official November and rolling windows and replay publication safely
+        shell: python
+        run: |
+          import csv
+          import json
+          import shutil
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from unittest.mock import Mock, patch
+          from xml.etree import ElementTree
+          from wyoming_permits import pipeline
+          from wyoming_permits.collectors.laramie_county import LaramieCountyCollector
+          from wyoming_permits.collectors.laramie_county_current import LaramieCountyCurrentCollector
+          from wyoming_permits.collectors.smartgov_issued import LARAMIE_COUNTY_WY
+          from wyoming_permits.storage import load_permits
+
+          expected = {
+              "BP-26-01136": "2026-11-18", "BP-26-01109": "2026-11-18",
+              "BP-26-01118": "2026-11-18", "BP-26-01139": "2026-11-18",
+              "BP-26-01091": "2026-11-13", "BP-26-01094": "2026-11-10",
+              "BP-26-01083": "2026-11-09", "BP-26-01071": "2026-11-03",
+          }
+          november = LARAMIE_COUNTY_WY.collect(preset="Prior Month")
+          rolling = LARAMIE_COUNTY_WY.collect()
+          def issue_map(result):
+              return {p.permit_number: p.issued_date for p in result.permits}
+
+          assert issue_map(november) == expected
+          assert expected.items() <= issue_map(rolling).items()
+          assert len(rolling.permits) == len(issue_map(rolling)) >= 45
+          assert all(p.jurisdiction == "Laramie County" for p in rolling.permits)
+          control = next(p for p in rolling.permits if p.permit_number == "BP-26-01136")
+          assert control.address.startswith("575 ROAD 138")
+          assert control.source_url.endswith("/5a994a1c-a67d-4808-bee6-b4e10103d4c2")
+
+          def download(rows):
+              return {(r["jurisdiction"], r["permit_number"]): r["issued_date"] for r in rows}
+
+          def feeds(folder):
+              return {p.name: {x.findtext("guid"): x.findtext("pubDate") for x in ElementTree.parse(p).findall("./channel/item")}
+                      for p in folder.glob("*.xml")}
+
+          with TemporaryDirectory() as temp:
+              root = Path(temp)
+              shutil.copytree("data", root / "data")
+              shutil.copytree("public", root / "public")
+              history = root / "data" / "permits.json"
+              data = root / "public" / "data"
+              rss = root / "public" / "feeds"
+              before = load_permits(history)
+              before_feeds = feeds(rss)
+              original = download(json.loads((data / "permits.json").read_text())["permits"])
+              collector = LaramieCountyCurrentCollector()
+              with patch.object(pipeline, "COLLECTORS", [collector]), patch.object(
+                  LaramieCountyCollector, "collect", side_effect=RuntimeError("archive unavailable in isolated replay")
+              ), patch("wyoming_permits.collectors.laramie_county_current.LARAMIE_COUNTY_WY",
+                       Mock(collect=Mock(side_effect=[rolling, RuntimeError("guest unavailable in isolated replay")]))):
+                  success = pipeline.run(root)["sources"][0]
+                  after = load_permits(history)
+                  after_feeds = feeds(rss)
+                  failed = pipeline.run(root)["sources"][0]
+              assert success["technical_status"] == "partial" and "reports refresh failed" in success["note"]
+              assert failed["technical_status"] == "error" and failed["last_success_at"] == success["last_success_at"]
+              assert all(after[key] == permit for key, permit in before.items())
+              assert load_permits(history) == after and feeds(rss) == after_feeds
+              assert len(before_feeds) == 5 and all(rows.items() <= after_feeds[name].items() for name, rows in before_feeds.items())
+              public = download(json.loads((data / "permits.json").read_text())["permits"])
+              with (data / "permits.csv").open(encoding="utf-8", newline="") as handle:
+                  assert public == download(csv.DictReader(handle))
+              assert original.items() <= public.items()
+              assert {(issuer, number): date for (issuer, number), date in public.items() if (issuer, number) not in original} == {
+                  ("Laramie County", number): date for number, date in expected.items()
+              }
+              new_keys = {f"WY|laramie county|{number.lower()}" for number in expected}
+              assert new_keys <= after_feeds["new-construction.xml"].keys() and new_keys <= after_feeds["single-family.xml"].keys()
+              assert new_keys.isdisjoint(after_feeds["commercial.xml"].keys())
+              print(json.dumps({"official_scope": rolling.note, "controls": expected, "history_preserved": len(before),
+                                "all_rss_preserved": len(before_feeds), "new_qualifying_permits": len(new_keys)}))
