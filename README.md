@@ -26,25 +26,19 @@ Laramie County Planning & Development publishes official monthly permit reports 
 The collector discovers current-year monthly reports from the official county page, uses verified direct report URLs as fallback, and validates each PDF contains the expected Laramie County identity before accepting any records.
 
 
-Laramie County supplements its official monthly Building Permits Issued reports with the county's public SmartGov issuance search. The rolling 90-day search verifies each permit's official issue date and is limited to new single-family and commercial building case types. Source health identifies which route failed when the other succeeds. Monthly report history keeps its existing IDs, issue dates and valuations. County issuance is separate from the City of Cheyenne and the City of Laramie.
+Automated monthly report collection is paused while direct access is denied. The supplemental SmartGov search is also paused under the publisher's crawler policy. Previously verified permits retain their IDs, issue dates and valuations. County issuance is separate from the City of Cheyenne and the City of Laramie. [County reports](https://www.laramiecountywy.gov/County-Government/County-Departments/Planning-Development) · [SmartGov publisher policy](https://co-laramie-wy.smartgovcommunity.com/robots.txt)
 
 ### Town of Jackson
 
-The Town collector uses the official signed-out SmartGov issue-date search. It selects exact commercial-new and residential-new building case types, reconciles the number of unique permit IDs across all results pages, and checks the separate Issued field on each public detail page. Finaled or closed records require the same verified issue date. This search is independent of the oversized annual-report PDF route. [Town guest search](https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced)
+Automated Town collection is paused because the publisher excludes the SmartGov search and detail paths. Verified history remains available. The Town's accepted coverage includes exact commercial-new and residential-new building case types and separate official issue dates. [Town guest search](https://twn-jackson-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced) · [Publisher policy](https://twn-jackson-wy.smartgovcommunity.com/robots.txt)
 
 Town residential-new records are eligible for the general new-construction feed. Their category remains residential when the public evidence does not identify a single-family or multifamily subtype.
 
 The November 2026 acceptance run reconciled 52 Town results across all permit types. Three were in the scoped new-building cases. The two known report controls match their public permit detail dates. [B23-0244 issued Nov. 2](https://twn-jackson-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/62b9a1ee-1af0-4da1-90c0-b013013f4ed3) · [B26-0204 issued Nov. 17](https://twn-jackson-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/0dd5aa3e-5844-4e0c-93b9-b48600fc0402)
 
-Run the read-only guest check with Playwright 1.62.1 and system Chrome available.
-
-```sh
-node src/wyoming_permits/collectors/smartgov_issued.cjs town "Prior Month"
-```
-
 ### Teton County
 
-The county collector covers new principal single-family dwellings issued in the 90-day public SmartGov window. It checks every candidate in the county's mixed residential case type and requires both a reconciled issue date and positive scope evidence from the official permit PDF in Notes. A generic new-residential description also requires a public Structures entry identifying a new principal dwelling. Candidates without a reconciled issue date or sufficient scope evidence are counted in source health. County commercial and multifamily issuance remain outside this collector. [County guest search](https://co-teton-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced) · [BDR2026-0116 issued Nov. 24](https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112)
+Automated County collection is paused because the publisher excludes the SmartGov search and detail paths. The retained scope covers new principal single-family dwellings with a reconciled original issue date and scope evidence from a County permit document. The County and Town remain separate issuers in the dashboard and exports. [County guest search](https://co-teton-wy.smartgovcommunity.com/ApplicationPublic/ApplicationSearchAdvanced) · [Publisher policy](https://co-teton-wy.smartgovcommunity.com/robots.txt) · [BDR2026-0116 issued Nov. 24](https://co-teton-wy.smartgovcommunity.com/PermittingPublic/PermitLandingPagePublic/Index/6563bda3-4556-4f05-ad16-b49300c98112)
 
 ### City of Gillette
 

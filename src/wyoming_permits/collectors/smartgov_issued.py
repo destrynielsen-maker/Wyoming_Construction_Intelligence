@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 import pdfplumber
 
-from .base import CollectionResult
+from .base import CollectionResult, SourceAccessHold
 from ..models import Permit
 
 
@@ -34,12 +34,18 @@ class SmartGovIssuedCollector:
     tenant: str
     hostname: str
     freshness_days: int = 30
+    access_hold: bool = False
 
     @property
     def source_url(self) -> str:
         return "https://" + self.hostname + SEARCH_PATH
 
     def collect(self, session=None, *, preset: str = "Last 90 Days") -> CollectionResult:
+        if self.access_hold:
+            raise SourceAccessHold(
+                f"Automated SmartGov collection paused. The publisher excludes the search and permit detail "
+                f"paths in https://{self.hostname}/robots.txt. An approved source is needed."
+            )
         completed = subprocess.run(
             ["node", str(RUNNER), self.tenant, preset],
             capture_output=True,
@@ -155,13 +161,13 @@ class SmartGovIssuedCollector:
 
 
 TOWN_OF_JACKSON = SmartGovIssuedCollector(
-    "Town of Jackson", "town", "twn-jackson-wy.smartgovcommunity.com"
+    "Town of Jackson", "town", "twn-jackson-wy.smartgovcommunity.com", access_hold=True
 )
 TETON_COUNTY_WY = SmartGovIssuedCollector(
-    "Teton County", "county", "co-teton-wy.smartgovcommunity.com"
+    "Teton County", "county", "co-teton-wy.smartgovcommunity.com", access_hold=True
 )
 
 
 LARAMIE_COUNTY_WY = SmartGovIssuedCollector(
-    "Laramie County", "laramie", "co-laramie-wy.smartgovcommunity.com", freshness_days=45
+    "Laramie County", "laramie", "co-laramie-wy.smartgovcommunity.com", freshness_days=45, access_hold=True
 )

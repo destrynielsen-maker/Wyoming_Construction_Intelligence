@@ -14,6 +14,11 @@ class CollectionResult:
     note: str = ""
     partial: bool = False
 
+
+class SourceAccessHold(RuntimeError):
+    """The publisher excludes the collector's automated access route."""
+
+
 class Collector(Protocol):
     name: str
     freshness_days: int

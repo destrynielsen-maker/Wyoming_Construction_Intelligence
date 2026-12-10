@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 
 import requests
 
-from .base import CollectionResult
+from .base import CollectionResult, SourceAccessHold
 from .laramie_county import LaramieCountyCollector
 from .smartgov_issued import LARAMIE_COUNTY_WY
 from ..models import Permit
@@ -59,17 +59,30 @@ class LaramieCountyCurrentCollector(LaramieCountyCollector):
     validation and permit parsing.
     """
 
+    def __init__(self, *, monthly_access_hold: bool = False):
+        self.monthly_access_hold = monthly_access_hold
+
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
+        if self.monthly_access_hold and LARAMIE_COUNTY_WY.access_hold:
+            raise SourceAccessHold(
+                "Automated SmartGov collection paused under the publisher's crawler policy. "
+                "County monthly reports are paused while direct access is denied."
+            )
         permits: dict[str, Permit] = {}
         notes: list[str] = []
         failures: list[str] = []
         source_url = self.source_url
-        for name, collect in (
-            ("County monthly reports", super().collect),
-            ("County SmartGov", LARAMIE_COUNTY_WY.collect),
-        ):
+        sources = [("County SmartGov", LARAMIE_COUNTY_WY.collect)]
+        if self.monthly_access_hold:
+            failures.append("County monthly reports are paused while direct access is denied.")
+        else:
+            sources.insert(0, ("County monthly reports", super().collect))
+        for name, collect in sources:
             try:
                 result = collect(session)
+            except SourceAccessHold as exc:
+                failures.append(f"{name}: {exc}")
+                continue
             except (OSError, RuntimeError, ValueError, requests.RequestException, TimeoutExpired) as exc:
                 failures.append(f"{name} refresh failed: {exc}")
                 continue
