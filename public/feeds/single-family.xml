@@ -5,6 +5,21 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|cody|bld2026-0148</guid>
+      <title>[Cody] New home</title>
+      <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0148%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLD2026-0148
+Issued: 2026-12-09
+Address: 3226 Lame Deer Ave, Cody, Wyoming, 82414
+Owner: 
+Contractor: 
+Valuation: 
+Units: 1</description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|cody|bld2026-0160</guid>
       <title>[Cody] Singling Lark Spec House</title>
       <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0160%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
