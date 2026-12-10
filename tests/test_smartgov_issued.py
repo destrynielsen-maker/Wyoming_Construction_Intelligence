@@ -1,11 +1,13 @@
+from dataclasses import replace
 import json
 import subprocess
 import unittest
 from unittest.mock import patch
 
 from wyoming_permits.classify import classify_permit
+from wyoming_permits.collectors.base import SourceAccessHold
 from wyoming_permits.collectors.smartgov_issued import (
-    COUNTY_MIXED_RESIDENTIAL_TYPE, TETON_COUNTY_WY, TOWN_OF_JACKSON,
+    COUNTY_MIXED_RESIDENTIAL_TYPE, LARAMIE_COUNTY_WY, TETON_COUNTY_WY, TOWN_OF_JACKSON,
 )
 
 
@@ -34,13 +36,22 @@ class WyomingSmartGovIssuedTests(unittest.TestCase):
     def test_success_reconciles_and_failure_raises(self, run):
         scope = {"count": 1, "type": "B-Residential New Construction", "start": "2026-11-01", "end": "2026-11-30"}
         data = {"scopes": [scope], "permits": [self.row()]}
+        collector = replace(TOWN_OF_JACKSON, access_hold=False)
         run.return_value = subprocess.CompletedProcess([], 0, json.dumps(data), "")
-        result = TOWN_OF_JACKSON.collect()
+        result = collector.collect()
         self.assertEqual(len(result.permits), 1)
         self.assertIn("2026-11-01 through 2026-11-30", result.note)
         run.return_value = subprocess.CompletedProcess([], 1, "", "public report unavailable")
         with self.assertRaisesRegex(RuntimeError, "public report unavailable"):
-            TOWN_OF_JACKSON.collect()
+            collector.collect()
+
+    @patch("wyoming_permits.collectors.smartgov_issued.subprocess.run")
+    def test_held_tenants_stop_before_launching_a_browser(self, run):
+        for collector in (TOWN_OF_JACKSON, TETON_COUNTY_WY, LARAMIE_COUNTY_WY):
+            with self.subTest(issuer=collector.name):
+                with self.assertRaisesRegex(SourceAccessHold, f"{collector.hostname}/robots.txt"):
+                    collector.collect()
+        run.assert_not_called()
 
     def test_town_cannot_publish_a_county_source_url(self):
         with self.assertRaisesRegex(RuntimeError, "outside the configured issuer"):

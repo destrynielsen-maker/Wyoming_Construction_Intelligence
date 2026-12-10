@@ -11,6 +11,25 @@ on:
 permissions:
   contents: read
 jobs:
+  access-hold:
+    name: Verify Wyoming permit retention under the SmartGov access hold
+    if: github.head_ref == 'fix/jackson-teton-source-access' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Run repository tests and prove archived release retention
+        run: |
+          python -m unittest discover -s tests -v
+          python tests/verify_smartgov_access_hold.py
   source:
     if: contains(fromJSON('["collector/jackson-teton-issued","collector/teton-county-issued"]'), github.head_ref) && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest

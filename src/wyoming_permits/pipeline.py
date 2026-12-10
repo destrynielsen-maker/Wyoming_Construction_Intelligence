@@ -4,6 +4,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from .classify import classify_permit
 from .collectors import COLLECTORS
+from .collectors.base import SourceAccessHold
 from .collectors.laramie_county_current import SMARTGOV_SOURCE_NAME
 from .dashboard import write_public_data
 from .feeds import write_all_feeds
@@ -54,9 +55,17 @@ def _success(result, qualified: int, prev: dict | None, generated: str, today: d
 def _fail(collector, exc: Exception, prev: dict | None, existing: dict[str, Permit], generated: str, today: date) -> dict:
     cached = [p for p in existing.values() if p.jurisdiction == collector.name]; dates = _dates(cached); newest = max(dates) if dates else (prev or {}).get("newest_permit_date"); threshold = getattr(collector, "freshness_days", 30); age = (today - date.fromisoformat(newest)).days if newest else None; freshness = "fresh" if age is not None and age <= threshold else ("stale" if age is not None else "unknown"); last = (prev or {}).get("last_success_at")
     for p in cached: classify_permit(p)
-    note = f"{type(exc).__name__}: {exc}"
-    if cached: note = "Live collection failed; cached permits retained. " + note
-    return {"source": collector.name, "status": "degraded" if cached or last else "error", "technical_status": "error", "freshness_status": freshness, "volume_status": "unknown", "records_seen": 0, "qualifying_records": 0, "cached_records": len(cached), "cached_qualifying_records": sum(int(p.qualifies) for p in cached), "newest_permit_date": newest, "oldest_permit_date": min(dates) if dates else None, "days_since_newest_permit": age, "freshness_threshold_days": threshold, "previous_records_seen": (prev or {}).get("records_seen"), "record_count_change_pct": None, "last_attempt_at": generated, "last_success_at": last, "cached_data_available": bool(cached or last), "source_url": getattr(collector, "source_url", getattr(collector, "layer_url", "")), "note": note}
+    last_attempt = generated
+    if isinstance(exc, SourceAccessHold):
+        last_attempt = (prev or {}).get("last_attempt_at")
+        note = str(exc)
+        if cached:
+            note += " Previously verified permits remain available."
+    else:
+        note = f"{type(exc).__name__}: {exc}"
+        if cached:
+            note = "Live collection failed; cached permits retained. " + note
+    return {"source": collector.name, "status": "degraded" if cached or last else "error", "technical_status": "error", "freshness_status": freshness, "volume_status": "unknown", "records_seen": 0, "qualifying_records": 0, "cached_records": len(cached), "cached_qualifying_records": sum(int(p.qualifies) for p in cached), "newest_permit_date": newest, "oldest_permit_date": min(dates) if dates else None, "days_since_newest_permit": age, "freshness_threshold_days": threshold, "previous_records_seen": (prev or {}).get("records_seen"), "record_count_change_pct": None if change is None else round(change, 1), "last_attempt_at": last_attempt, "last_success_at": last, "cached_data_available": bool(cached or last), "source_url": getattr(collector, "source_url", getattr(collector, "layer_url", "")), "note": note}
 
 def run(root: Path) -> dict:
     now = datetime.now(timezone.utc).replace(microsecond=0); generated = now.isoformat(); store = root / "data" / "permits.json"; public = root / "public"; existing = load_permits(store); previous = _previous(public / "data" / "sources.json"); statuses = []; total = 0
