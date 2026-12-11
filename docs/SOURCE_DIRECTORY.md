@@ -5,6 +5,7 @@ This is the rep-facing source directory. Use permit sources to confirm that cons
 | Market | Direct source | Type / rep use |
 |---|---|---|
 | **Gillette** | https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryResidentialEnerGovMS/MapServer/0 | Official City GIS layer. Collects issued detached single-family homes in the last 90 days. |
+| **Gillette commercial** | https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0 | Official City GIS layer. Collects issued new principal commercial buildings in the last 90 days. Site work and partial scopes are excluded. |
 | **Cheyenne** | https://www.cheyennecity.org/Your-Government/Departments/Compliance-Department/Building-Permitting-Licensing | City Building Safety page links to OpenGov. Public search can be used to research building permit records by address. |
 | **Cheyenne OpenGov** | https://cheyennewy.viewpointcloud.com/ | Public permit / planning portal. Useful for known-address or project research and early planning applications. |
 | **Laramie County — monthly permit reports** | https://www.laramiecountywy.gov/County-Government/County-Departments/Planning-Development | Official monthly Building Permits Issued with Valuations reports. Automated collection is paused while direct access is denied. |
