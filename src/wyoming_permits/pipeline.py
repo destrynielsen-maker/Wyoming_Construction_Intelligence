@@ -53,7 +53,12 @@ def _success(result, qualified: int, prev: dict | None, generated: str, today: d
     return {"source": result.source, "status": status, "technical_status": "partial" if partial else "ok", "freshness_status": freshness, "volume_status": volume, "records_seen": len(result.permits), "qualifying_records": qualified, "newest_permit_date": newest, "oldest_permit_date": oldest, "days_since_newest_permit": age, "freshness_threshold_days": threshold, "previous_records_seen": prev_count, "record_count_change_pct": None if change is None else round(change, 1), "last_attempt_at": generated, "last_success_at": generated, "cached_data_available": bool(result.permits), "source_url": result.source_url, "note": " ".join(notes)}
 
 def _fail(collector, exc: Exception, prev: dict | None, existing: dict[str, Permit], generated: str, today: date) -> dict:
-    cached = [p for p in existing.values() if p.jurisdiction == collector.name]; dates = _dates(cached); newest = max(dates) if dates else (prev or {}).get("newest_permit_date"); threshold = getattr(collector, "freshness_days", 30); age = (today - date.fromisoformat(newest)).days if newest else None; freshness = "fresh" if age is not None and age <= threshold else ("stale" if age is not None else "unknown"); last = (prev or {}).get("last_success_at")
+    source_name = getattr(collector, "source_name", None)
+    if source_name and getattr(collector, "jurisdiction", None):
+        cached = [p for p in existing.values() if p.jurisdiction == collector.jurisdiction and p.source_name == source_name]
+    else:
+        cached = [p for p in existing.values() if p.jurisdiction == collector.name]
+    dates = _dates(cached); newest = max(dates) if dates else (prev or {}).get("newest_permit_date"); threshold = getattr(collector, "freshness_days", 30); age = (today - date.fromisoformat(newest)).days if newest else None; freshness = "fresh" if age is not None and age <= threshold else ("stale" if age is not None else "unknown"); last = (prev or {}).get("last_success_at")
     for p in cached: classify_permit(p)
     last_attempt = generated
     if isinstance(exc, SourceAccessHold):

@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from wyoming_permits.classify import classify_permit
 from wyoming_permits.collectors import COLLECTORS
-from wyoming_permits.collectors.gillette import GilletteCollector
+from wyoming_permits.collectors.gillette import GilletteCollector, GilletteCommercialCollector
 
 
 def feature(object_id, permit, utc_date, **overrides):
@@ -67,3 +67,38 @@ class GilletteTests(TestCase):
         with patch.object(collector, "_query", side_effect=[ids, {"features": [first, different]}]):
             with self.assertRaisesRegex(RuntimeError, "official rows disagree"):
                 collector.collect(object(), date_to_check)
+
+    def test_commercial_scope_provenance_and_successful_filter_empty(self):
+        collector, = [candidate for candidate in COLLECTORS if candidate.name == "Gillette commercial"]
+        self.assertIsInstance(collector, GilletteCommercialCollector)
+        fields = {"PMPERMITTYPE_NAME": "BI Building Commercial", "PMPERMITWORKCLASS_NAME": "New Building "}
+        eligible = feature(7, "BPC2026-0133", "2026-12-09T07:00:00", **fields, DESCRIPTION="New restaurant construction")
+        other = feature(8, "BPC2026-0134", "2026-12-10T07:00:00", **fields, DESCRIPTION="New foundation only for office")
+        ids = {"objectIdFieldName": "ObjectID", "objectIds": [8, 7]}
+        with patch.object(collector, "_query", side_effect=[ids, {"features": [other, eligible]}, ids]) as query:
+            result = collector.collect(object(), date(2026, 12, 11), date(2026, 12, 1))
+        permit, = [classify_permit(permit) for permit in result.permits]
+        self.assertEqual((permit.key, permit.classification, permit.issued_date),
+                         ("WY|gillette|bpc2026-0133", "COMMERCIAL", "2026-12-09"))
+        self.assertIsNone(permit.contractor)
+        self.assertIn("CommercialEnerGovMS", permit.source_url)
+        self.assertIn("Latest official issue in this source window: 2026-12-10", result.note)
+        self.assertIn("DESCRIPTION", query.call_args_list[1].kwargs["outFields"])
+        self.assertIn("ISSUEDATE >= TIMESTAMP '2026-12-01 00:00:00'", query.call_args.kwargs["where"])
+        ids = {"objectIdFieldName": "ObjectID", "objectIds": [8]}
+        with patch.object(collector, "_query", side_effect=[ids, {"features": [other]}, ids]):
+            result = collector.collect(object(), date(2026, 12, 11))
+        self.assertFalse(result.permits)
+        self.assertIn("Reconciled 1 official GIS rows", result.note)
+
+    def test_commercial_rejects_changed_description_and_truncated_page(self):
+        collector = GilletteCommercialCollector()
+        ids = {"objectIdFieldName": "ObjectID", "objectIds": [7]}
+        fields = {"PMPERMITTYPE_NAME": "BI Building Commercial", "PMPERMITWORKCLASS_NAME": "New Building "}
+        row = feature(7, "BPC2026-0133", "2026-12-09T07:00:00", **fields)
+        with patch.object(collector, "_query", side_effect=[ids, {"features": [row]}]):
+            with self.assertRaisesRegex(RuntimeError, "scope description field changed"):
+                collector.collect(object(), date(2026, 12, 11))
+        with patch.object(collector, "_query", side_effect=[ids, {"features": [], "exceededTransferLimit": True}]):
+            with self.assertRaisesRegex(RuntimeError, "did not reconcile"):
+                collector.collect(object(), date(2026, 12, 11))
