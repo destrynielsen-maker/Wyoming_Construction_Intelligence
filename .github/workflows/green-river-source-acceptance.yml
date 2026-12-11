@@ -1,0 +1,46 @@
+name: Green River report acceptance (no deployment)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/wyoming_permits/collectors/green_river.py'
+      - 'src/wyoming_permits/collectors/__init__.py'
+      - 'tests/test_green_river.py'
+      - 'tests/verify_green_river.py'
+      - 'public/assets/dashboard-state.js'
+      - '.github/workflows/green-river-source-acceptance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    if: github.head_ref == 'collector/green-river-monthly-issues' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python tests/verify_green_river.py
+      - name: Verify exact official report deep links
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          global.window = {};
+          require('./public/assets/dashboard-state.js');
+          const verify = window.PermitDashboardConfig.evidence;
+          const exact = 'https://www.grwyo.org/ArchiveCenter/ViewFile/Item/1211#page=1';
+          assert.equal(verify(new URL(exact)), exact);
+          assert.equal(verify(new URL(exact.replace('www.grwyo.org', 'another-host.example'))), '');
+          assert.equal(verify(new URL(exact.replace('https:', 'http:'))), '');
+          assert.equal(verify(new URL(exact.replace('#page=1', '#page=0'))), '');
+          NODE
