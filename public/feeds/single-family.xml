@@ -5,6 +5,21 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|casper|bldr-027128-2026</guid>
+      <title>[Casper] Build a new single family home</title>
+      <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/13dd5a4e-5705-4432-9c03-dce140ee8ebb</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLDR-027128-2026
+Issued: 2026-12-11
+Address: 6781 TREVETT LN CASPER WY
+Owner: 
+Contractor: 
+Valuation: 
+Units: </description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|cody|bld2026-0074</guid>
       <title>[Cody] Building a House (1,300sq ft) from ground up</title>
       <link>https://app06.cityworksonline.com/CLIENT_CodyWY/gis/1/1/rest/services/qe/FeatureServer/7/query?where=CaseNumber+%3D+%27BLD2026-0074%27&amp;returnGeometry=false&amp;outFields=CaObjectId%2CCaseNumber%2CCaseName%2CCaseType%2CCaseTypeDesc%2CDateIssued%2CLocation%2CProjectCode%2CProjectDesc&amp;f=pjson</link>
