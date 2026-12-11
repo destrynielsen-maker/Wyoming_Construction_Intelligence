@@ -151,7 +151,7 @@ class GreenRiverCollector:
                         state="WY", jurisdiction=self.name, permit_number=number, issued_date=issue.isoformat(),
                         permit_type=kind, building_use="Single family detached", address=address, units=1,
                         valuation=float(valuation), contractor=contractor if contractor.casefold() != "owner" and contractor else None,
-                        status="Issued", source_name=self.source_name, source_url=f"{url}#page={page_number}",
+                        source_name=self.source_name, source_url=f"{url}#page={page_number}",
                         raw={"source_pdf_page": page_number, "source_pdf_sha256": digest, "official_report_code": code},
                     ))
         if titles != [expected_title] or totals != amounts:

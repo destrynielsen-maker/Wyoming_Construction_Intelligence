@@ -32,6 +32,7 @@ class GreenRiverTests(TestCase):
         self.assertEqual((permit.key, permit.issued_date, permit.contractor),
                          ("WY|green river|2026-233", "2026-10-06", "Example Construction"))
         self.assertEqual(dates, {"2026-233": date(2026, 10, 6)})
+        self.assertIsNone(permit.status)
         self.assertEqual(permit.raw["source_pdf_page"], 1)
         self.assertTrue(permit.source_url.endswith("#page=1"))
         with self.assertRaisesRegex(ValueError, "totals do not reconcile"):

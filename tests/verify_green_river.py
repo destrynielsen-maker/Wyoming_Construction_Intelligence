@@ -30,6 +30,7 @@ def main():
         "Green River", "2026-233", "2026-10-06", "650 SHOSHONE AVE", 283918.0)
     assert permit.source_url == "https://www.grwyo.org/ArchiveCenter/ViewFile/Item/1211#page=1"
     assert permit.contractor == "Palmer Construction, Inc."
+    assert permit.status is None
     _, november, _ = parser.call_args_list
     for args in parser.call_args_list:
         expected_month = {"09": 23, "10": 19, "11": 16}[args[0][1].isoformat()[5:7]]
