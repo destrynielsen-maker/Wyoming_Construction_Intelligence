@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T12:54:18+00:00",
+  "generated_at": "2026-12-11T18:03:26+00:00",
   "permits": [
     {
       "state": "WY",
@@ -28,7 +28,36 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T12:54:18+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
+    },
+    {
+      "state": "WY",
+      "jurisdiction": "Casper",
+      "permit_number": "BLDC-027500-2026",
+      "issued_date": "2026-12-11",
+      "permit_type": "Building Commercial - New Construction",
+      "building_use": "Commercial building",
+      "project_name": "Core & Shell - Excavation, foundation & erection of building shell. **REFER TO BLDC-027230-2026 FOR PLANS RELATED TO THE PROJECT**\nHoskinson, Casey - ECI Properties, LLC is the Class I general Contractor (system not allowing me to mark him as contractor)\nJ&T Backhoe is the utility contractor, doing the excavation. \nA Plus Builders is a Class III, working as a sub-contractor under Hoskinson, Casey ECI Properties, LLC.",
+      "address": "",
+      "units": null,
+      "valuation": null,
+      "contractor": null,
+      "owner": null,
+      "status": "Issued",
+      "source_name": "City of Casper Building Division",
+      "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/c015e81d-e711-4b9a-ac34-13675382378c",
+      "raw": {
+        "official_issue_timestamp": "2026-12-11T00:00:00",
+        "official_application_timestamp": "2026-12-07T16:11:54",
+        "official_permit_type": "Building Commercial - New Construction",
+        "official_work_class": "New Construction"
+      },
+      "classification": "COMMERCIAL",
+      "qualifies": true,
+      "score": 30,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-11T18:03:26+00:00",
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -56,7 +85,34 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T18:51:57+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
+    },
+    {
+      "state": "WY",
+      "jurisdiction": "Gillette",
+      "permit_number": "BPC2026-0133",
+      "issued_date": "2026-12-09",
+      "permit_type": "New Building",
+      "building_use": "Commercial",
+      "project_name": null,
+      "address": "920 E BOXELDER RD",
+      "units": null,
+      "valuation": 1600000.0,
+      "contractor": null,
+      "owner": null,
+      "status": "Issued",
+      "source_name": "City of Gillette Commercial New Buildings EnerGov",
+      "source_url": "https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&where=PMPERMIT_NUMBER+%3D+%27BPC2026-0133%27&outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&returnGeometry=false",
+      "raw": {
+        "official_permit_type": "BI Building Commercial",
+        "official_work_class": "New Building "
+      },
+      "classification": "COMMERCIAL",
+      "qualifies": true,
+      "score": 40,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-11T18:03:26+00:00",
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -84,7 +140,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T01:03:51+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -113,7 +169,7 @@
       "score": 0,
       "new_construction_confidence": "LOW",
       "first_seen_at": "2026-12-09T12:52:36+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -142,7 +198,7 @@
       "score": 0,
       "new_construction_confidence": "LOW",
       "first_seen_at": "2026-12-09T12:52:36+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -170,7 +226,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -199,7 +255,7 @@
       "score": 0,
       "new_construction_confidence": "LOW",
       "first_seen_at": "2026-12-09T00:56:38+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -259,7 +315,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -286,7 +342,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -313,7 +369,34 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
+    },
+    {
+      "state": "WY",
+      "jurisdiction": "Gillette",
+      "permit_number": "BPC2026-0130",
+      "issued_date": "2026-11-19",
+      "permit_type": "New Building",
+      "building_use": "Commercial",
+      "project_name": null,
+      "address": "10744 S HWY 59",
+      "units": null,
+      "valuation": 1300000.0,
+      "contractor": null,
+      "owner": null,
+      "status": "Issued",
+      "source_name": "City of Gillette Commercial New Buildings EnerGov",
+      "source_url": "https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&where=PMPERMIT_NUMBER+%3D+%27BPC2026-0130%27&outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&returnGeometry=false",
+      "raw": {
+        "official_permit_type": "BI Building Commercial",
+        "official_work_class": "New Building "
+      },
+      "classification": "COMMERCIAL",
+      "qualifies": true,
+      "score": 40,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-11T18:03:26+00:00",
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -341,7 +424,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -370,7 +453,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -695,6 +778,33 @@
     },
     {
       "state": "WY",
+      "jurisdiction": "Gillette",
+      "permit_number": "BPC2026-0088",
+      "issued_date": "2026-11-06",
+      "permit_type": "New Building",
+      "building_use": "Commercial",
+      "project_name": null,
+      "address": "2204  GALLERY VIEW DR",
+      "units": null,
+      "valuation": 450000.0,
+      "contractor": null,
+      "owner": null,
+      "status": "Issued",
+      "source_name": "City of Gillette Commercial New Buildings EnerGov",
+      "source_url": "https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&where=PMPERMIT_NUMBER+%3D+%27BPC2026-0088%27&outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&returnGeometry=false",
+      "raw": {
+        "official_permit_type": "BI Building Commercial",
+        "official_work_class": "New Building "
+      },
+      "classification": "COMMERCIAL",
+      "qualifies": true,
+      "score": 30,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-11T18:03:26+00:00",
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
+    },
+    {
+      "state": "WY",
       "jurisdiction": "Laramie County",
       "permit_number": "BP-26-01071",
       "issued_date": "2026-11-03",
@@ -748,7 +858,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -1886,7 +1996,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -2349,7 +2459,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -2647,7 +2757,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -2863,7 +2973,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -3322,7 +3432,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -3999,7 +4109,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -4188,7 +4298,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -4216,7 +4326,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",
@@ -5134,7 +5244,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-11T12:54:18+00:00"
+      "last_seen_at": "2026-12-11T18:03:26+00:00"
     },
     {
       "state": "WY",

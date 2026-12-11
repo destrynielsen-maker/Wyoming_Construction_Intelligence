@@ -5,6 +5,54 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|casper|bldc-027500-2026</guid>
+      <title>[Casper] Core &amp; Shell - Excavation, foundation &amp; erection of building shell. **REFER TO BLDC-027230-2026 FOR PLANS RELATED TO THE PROJECT**
+Hoskinson, Casey - ECI Properties, LLC is the Class I general Contractor (system not allowing me to mark him as contractor)
+J&amp;T Backhoe is the utility contractor, doing the excavation. 
+A Plus Builders is a Class III, working as a sub-contractor under Hoskinson, Casey ECI Properties, LLC.</title>
+      <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/c015e81d-e711-4b9a-ac34-13675382378c</link>
+      <description>Category: COMMERCIAL
+Score: 30
+Permit: BLDC-027500-2026
+Issued: 2026-12-11
+Address: 
+Owner: 
+Contractor: 
+Valuation: 
+Units: </description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|gillette|bpc2026-0133</guid>
+      <title>[Gillette] 920 E BOXELDER RD</title>
+      <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPC2026-0133%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
+      <description>Category: COMMERCIAL
+Score: 40
+Permit: BPC2026-0133
+Issued: 2026-12-09
+Address: 920 E BOXELDER RD
+Owner: 
+Contractor: 
+Valuation: 1600000.0
+Units: </description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|gillette|bpc2026-0130</guid>
+      <title>[Gillette] 10744 S HWY 59</title>
+      <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPC2026-0130%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
+      <description>Category: COMMERCIAL
+Score: 40
+Permit: BPC2026-0130
+Issued: 2026-11-19
+Address: 10744 S HWY 59
+Owner: 
+Contractor: 
+Valuation: 1300000.0
+Units: </description>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|casper|bldc-025185-2026</guid>
       <title>[Casper] New Dentist Office</title>
       <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/21e0837a-3a58-4f17-872c-05b20f8d869e</link>
@@ -33,6 +81,21 @@ Contractor:
 Valuation: 
 Units: </description>
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|gillette|bpc2026-0088</guid>
+      <title>[Gillette] 2204  GALLERY VIEW DR</title>
+      <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPC2026-0088%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
+      <description>Category: COMMERCIAL
+Score: 30
+Permit: BPC2026-0088
+Issued: 2026-11-06
+Address: 2204  GALLERY VIEW DR
+Owner: 
+Contractor: 
+Valuation: 450000.0
+Units: </description>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <guid isPermaLink="false">WY|cody|bld2026-0088</guid>

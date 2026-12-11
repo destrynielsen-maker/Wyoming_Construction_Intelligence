@@ -5,6 +5,24 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|casper|bldc-027500-2026</guid>
+      <title>[Casper] Core &amp; Shell - Excavation, foundation &amp; erection of building shell. **REFER TO BLDC-027230-2026 FOR PLANS RELATED TO THE PROJECT**
+Hoskinson, Casey - ECI Properties, LLC is the Class I general Contractor (system not allowing me to mark him as contractor)
+J&amp;T Backhoe is the utility contractor, doing the excavation. 
+A Plus Builders is a Class III, working as a sub-contractor under Hoskinson, Casey ECI Properties, LLC.</title>
+      <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/c015e81d-e711-4b9a-ac34-13675382378c</link>
+      <description>Category: COMMERCIAL
+Score: 30
+Permit: BLDC-027500-2026
+Issued: 2026-12-11
+Address: 
+Owner: 
+Contractor: 
+Valuation: 
+Units: </description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|casper|bldr-027128-2026</guid>
       <title>[Casper] Build a new single family home</title>
       <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/13dd5a4e-5705-4432-9c03-dce140ee8ebb</link>
@@ -33,6 +51,21 @@ Contractor:
 Valuation: 
 Units: 1</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|gillette|bpc2026-0133</guid>
+      <title>[Gillette] 920 E BOXELDER RD</title>
+      <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPC2026-0133%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
+      <description>Category: COMMERCIAL
+Score: 40
+Permit: BPC2026-0133
+Issued: 2026-12-09
+Address: 920 E BOXELDER RD
+Owner: 
+Contractor: 
+Valuation: 1600000.0
+Units: </description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <guid isPermaLink="false">WY|cody|bld2026-0148</guid>
@@ -123,6 +156,21 @@ Contractor:
 Valuation: 675000.0
 Units: 1</description>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|gillette|bpc2026-0130</guid>
+      <title>[Gillette] 10744 S HWY 59</title>
+      <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPC2026-0130%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
+      <description>Category: COMMERCIAL
+Score: 40
+Permit: BPC2026-0130
+Issued: 2026-11-19
+Address: 10744 S HWY 59
+Owner: 
+Contractor: 
+Valuation: 1300000.0
+Units: </description>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <guid isPermaLink="false">WY|casper|bldc-025185-2026</guid>
@@ -303,6 +351,21 @@ Contractor: CLAYTON HOMES-CHEYENNE / 3TC BUILDERS LLC / BRIAN HOMES CONSTRUCTION
 Valuation: 
 Units: </description>
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <guid isPermaLink="false">WY|gillette|bpc2026-0088</guid>
+      <title>[Gillette] 2204  GALLERY VIEW DR</title>
+      <link>https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?f=pjson&amp;where=PMPERMIT_NUMBER+%3D+%27BPC2026-0088%27&amp;outFields=ObjectID%2CPMPERMIT_NUMBER%2CISSUEDATE%2CPMPERMITTYPE_NAME%2CPMPERMITWORKCLASS_NAME%2CPMPERMITSTATUS_NAME%2CADDRESS%2CCOST%2CDESCRIPTION&amp;returnGeometry=false</link>
+      <description>Category: COMMERCIAL
+Score: 30
+Permit: BPC2026-0088
+Issued: 2026-11-06
+Address: 2204  GALLERY VIEW DR
+Owner: 
+Contractor: 
+Valuation: 450000.0
+Units: </description>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <guid isPermaLink="false">WY|teton county|bdr2026-0113</guid>
@@ -3693,66 +3756,6 @@ Contractor:
 Valuation: 64665.0
 Units: </description>
       <pubDate>Mon, 26 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-26-00030</guid>
-      <title>[Laramie County] COMMERCIAL NEW CONSTRUCTION</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: COMMERCIAL
-Score: 35
-Permit: BP-26-00030
-Issued: 2026-01-21
-Address: UNKNOWN
-Owner: 
-Contractor: 
-Valuation: 800000.0
-Units: </description>
-      <pubDate>Wed, 21 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-26-00035</guid>
-      <title>[Laramie County] RESIDENTIAL NEW SINGLE FAMILY</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: SINGLE_FAMILY
-Score: 15
-Permit: BP-26-00035
-Issued: 2026-01-20
-Address: 11314 J K TRL
-Owner: 
-Contractor: 
-Valuation: 253540.0
-Units: </description>
-      <pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-26-00023</guid>
-      <title>[Laramie County] RESIDENTIAL NEW SINGLE FAMILY</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: SINGLE_FAMILY
-Score: 15
-Permit: BP-26-00023
-Issued: 2026-01-16
-Address: 1650 ESPEN TRL
-Owner: 
-Contractor: 
-Valuation: 277743.0
-Units: </description>
-      <pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-26-00016</guid>
-      <title>[Laramie County] RESIDENTIAL NEW SINGLE FAMILY</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: SINGLE_FAMILY
-Score: 15
-Permit: BP-26-00016
-Issued: 2026-01-15
-Address: 1914 Tranquility Rd
-Owner: 
-Contractor: 
-Valuation: 186660.0
-Units: </description>
-      <pubDate>Thu, 15 Jan 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
