@@ -46,6 +46,10 @@ The [City’s Residential New Buildings EnerGov layer](https://gisportal.gillett
 
 The separate commercial layer uses the same official issue-date window and stable City permit IDs. Scope requires the `BI Building Commercial`, `New Building`, and `Issued` classes plus explicit new principal-building work. The commercial health row identifies the latest issue date observed and the subset qualifying today. Records keep Gillette as the issuing authority. The City’s source does not establish contractor or purchasing roles. [Commercial layer](https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0) · [Commercial control BPC2026-0133](https://gisportal.gillettewy.gov/arcgisserver/rest/services/PLDevelopmentSummaryCommercialEnerGovMS/MapServer/0/query?where=PMPERMIT_NUMBER%3D%27BPC2026-0133%27&outFields=PMPERMIT_NUMBER,ISSUEDATE,ADDRESS,DESCRIPTION&returnGeometry=false&f=pjson)
 
+### City of Green River
+
+The City's monthly issued reports publish permit numbers, original issue days, site addresses and labeled Contractor fields. The collector verifies the latest three completed reports against their printed row sequence and currency totals. It covers explicit new detached single-family homes. The separate health row gives the full report period, latest permit issue in the report, and newest qualifying issue. [Official archive](https://www.grwyo.org/Archive.aspx?AMID=35) · [October issuance 2026-233](https://www.grwyo.org/ArchiveCenter/ViewFile/Item/1211#page=1)
+
 ## Run locally
 
 ```bash

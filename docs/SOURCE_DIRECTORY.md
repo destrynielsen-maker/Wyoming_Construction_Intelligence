@@ -22,6 +22,7 @@ This is the rep-facing source directory. Use permit sources to confirm that cons
 | **Sheridan** | https://www.sheridanwy.gov/government/building | Permit & Licensing Portal and building information. |
 | **Sheridan planning** | https://www.sheridanwy.gov/government/planning/development_process_information | OpenGov planning applications and development process information. |
 | **Campbell County** | https://www.campbellcountywy.gov/284/Public-Works | County Building, Planning & Zoning information for territory outside Gillette. |
+| **Green River** | https://www.grwyo.org/Archive.aspx?AMID=35 | City monthly issued reports. Collects explicit new detached single-family homes from the latest three completed editions. Includes permit-level issue date, jobsite and the City's Contractor field where provided. |
 
 ## Recommended rep routine
 
