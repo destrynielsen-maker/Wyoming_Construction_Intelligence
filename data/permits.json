@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T21:14:51+00:00",
+  "generated_at": "2026-12-11T01:03:04+00:00",
   "permits": [
     {
       "state": "WY",
@@ -27,7 +27,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T18:51:57+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -55,7 +55,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T01:03:51+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -84,7 +84,7 @@
       "score": 0,
       "new_construction_confidence": "LOW",
       "first_seen_at": "2026-12-09T12:52:36+00:00",
-      "last_seen_at": "2026-12-10T18:51:57+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -113,7 +113,7 @@
       "score": 0,
       "new_construction_confidence": "LOW",
       "first_seen_at": "2026-12-09T12:52:36+00:00",
-      "last_seen_at": "2026-12-10T18:51:57+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -141,7 +141,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -170,7 +170,7 @@
       "score": 0,
       "new_construction_confidence": "LOW",
       "first_seen_at": "2026-12-09T00:56:38+00:00",
-      "last_seen_at": "2026-12-10T18:51:57+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -230,7 +230,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-10T18:51:57+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -257,7 +257,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -284,7 +284,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -312,7 +312,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -341,7 +341,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-10T18:51:57+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -719,7 +719,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -1857,7 +1857,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -2320,7 +2320,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -2618,7 +2618,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -2834,7 +2834,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -3293,7 +3293,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -3970,7 +3970,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -4159,7 +4159,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -4187,7 +4187,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
@@ -5105,7 +5105,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-10T21:14:51+00:00"
+      "last_seen_at": "2026-12-11T01:03:04+00:00"
     },
     {
       "state": "WY",
