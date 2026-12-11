@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:03:26+00:00",
+  "generated_at": "2026-12-11T18:14:32+00:00",
   "builders": [
     {
       "contractor": "Mateosky Construction, Inc",
@@ -12,6 +12,18 @@
         "Town of Jackson"
       ],
       "top_score": 5
+    },
+    {
+      "contractor": "Palmer Construction, Inc.",
+      "permits_90d": 1,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 283918.0,
+      "jurisdictions": [
+        "Green River"
+      ],
+      "top_score": 20
     },
     {
       "contractor": "Couloir Construction LLC",
