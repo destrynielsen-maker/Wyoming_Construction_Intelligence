@@ -1,0 +1,54 @@
+{
+  "issuer": "Town of Jackson",
+  "reviewed_at": "2026-12-11T23:12:50-07:00",
+  "observations": [
+    {
+      "case_id": "P26-116",
+      "project_id": "arts-district-south",
+      "project_name": "Arts District South",
+      "event_date": "2026-11-09",
+      "stage": "continued",
+      "location": "230 West Simpson Avenue and 235 South Millward Street",
+      "summary": "The Town Council voted to continue the development-plan review to its December 7 meeting.",
+      "official_evidence_url": "https://jacksonwy.portal.civicclerk.com/event/2448/files/attachment/8163",
+      "official_packet_url": "https://jacksonwy.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6300,plainText=false)#page=7",
+      "official_document_sha256": "82e398646cca3d982f5079121e2d9f434fd9bc79cd8cb22e5d2a11061388d62f"
+    },
+    {
+      "case_id": "P26-116",
+      "project_id": "arts-district-south",
+      "project_name": "Arts District South",
+      "event_date": "2026-12-07",
+      "stage": "docketed",
+      "location": "230 West Simpson Avenue and 235 South Millward Street",
+      "summary": "Town staff presented a proposed 50,253-square-foot residential and short-term-rental project across four buildings. December 7 decision evidence is pending.",
+      "official_evidence_url": "https://jacksonwy.portal.civicclerk.com/event/2448/files/attachment/8170",
+      "official_packet_url": "https://jacksonwy.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6300,plainText=false)#page=414",
+      "official_document_sha256": "82e398646cca3d982f5079121e2d9f434fd9bc79cd8cb22e5d2a11061388d62f"
+    },
+    {
+      "case_id": "P24-018",
+      "project_id": "north-glenwood-hotel",
+      "project_name": "Glenwood Hotel",
+      "event_date": "2024-05-06",
+      "stage": "sketch_approved",
+      "location": "210 and 230 North Glenwood Street",
+      "summary": "The December 7 Town staff report confirms that the Town Council approved this project's Sketch Plan with two conditions on May 6, 2024.",
+      "official_evidence_url": "https://jacksonwy.portal.civicclerk.com/event/2448/files/attachment/8177",
+      "official_packet_url": "https://jacksonwy.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6300,plainText=false)#page=223",
+      "official_document_sha256": "82e398646cca3d982f5079121e2d9f434fd9bc79cd8cb22e5d2a11061388d62f"
+    },
+    {
+      "case_id": "P26-072",
+      "project_id": "north-glenwood-hotel",
+      "project_name": "Glenwood Hotel",
+      "event_date": "2026-12-07",
+      "stage": "docketed",
+      "location": "210 and 230 North Glenwood Street",
+      "summary": "Town staff presented a three-story, approximately 36,000-gross-square-foot lodging and restaurant proposal with 20 hotel rooms and one deed-restricted dwelling. December 7 decision evidence is pending.",
+      "official_evidence_url": "https://jacksonwy.portal.civicclerk.com/event/2448/files/attachment/8177",
+      "official_packet_url": "https://jacksonwy.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6300,plainText=false)#page=223",
+      "official_document_sha256": "82e398646cca3d982f5079121e2d9f434fd9bc79cd8cb22e5d2a11061388d62f"
+    }
+  ]
+}
