@@ -6,6 +6,7 @@ on:
     paths:
       - public/index.html
       - public/assets/**
+      - tests/*.cjs
       - data/sheridan-city-planning-intake.json
       - src/wyoming_permits/sheridan_planning.py
       - tests/test_sheridan_planning.py
@@ -32,6 +33,7 @@ jobs:
       - name: Validate JavaScript and existing export behavior
         run: |
           for script in public/assets/*.js; do node --check "$script"; done
+          node --test tests/*.cjs
           python -m unittest discover -s tests -p test_feeds.py -v
           python -m unittest discover -s tests -p test_jackson_town_planning.py -v
           python -m unittest discover -s tests -p test_sheridan_planning.py -v
