@@ -6,6 +6,10 @@ on:
     paths:
       - public/index.html
       - public/assets/**
+      - data/sheridan-city-planning-intake.json
+      - src/wyoming_permits/sheridan_planning.py
+      - tests/test_sheridan_planning.py
+      - tests/verify_sheridan_reviewed.py
       - .github/workflows/dashboard-presentation-check.yml
 
 permissions:
@@ -26,7 +30,16 @@ jobs:
           for script in public/assets/*.js; do node --check "$script"; done
           python -m unittest discover -s tests -p test_feeds.py -v
           python -m unittest discover -s tests -p test_jackson_town_planning.py -v
+          python -m unittest discover -s tests -p test_sheridan_planning.py -v
           python -m unittest discover -s tests -p test_classify.py -v
+      - name: Verify exact Sheridan City evidence and isolated reviewed publication
+        if: >-
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'collector/sheridan-city-reviewed-planning'
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+          python tests/verify_sheridan_reviewed.py
       - name: Verify snapshot IDs and public subscription links
         shell: python
         run: |

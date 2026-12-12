@@ -1,0 +1,57 @@
+{
+  "issuer": "City of Sheridan",
+  "reviewed_at": "2026-12-11T23:50:15-07:00",
+  "reviewed_period": {
+    "start": "2026-11-16",
+    "end": "2026-12-07"
+  },
+  "next_regular_commission_date": "2026-12-14",
+  "next_regular_council_date": "2026-12-21",
+  "observations": [
+    {
+      "case_id": "PL-26-37",
+      "project_id": "story-house-village-phase-1",
+      "project_name": "Story House Village Phase 1",
+      "event_date": "2026-12-07",
+      "stage": "council_first_reading_docketed",
+      "location": "Story House Village PUD Phase 1",
+      "entry_count": 351,
+      "entry_count_kind": "contemplated_phase_units",
+      "sewer_capacity_equivalent_units": 407,
+      "summary": "The City Council agenda listed the first reading of the major PUD amendment. The written Council outcome and adoption remain unverified. The proposal contemplates 351 dwellings across Phase 1. The separate sewer design limit is 407 single-family dwelling equivalents.",
+      "official_evidence_url": "https://public.destinyhosted.com/sheridocs/2026/CC/20261207_686/4696_PL-26-37%20Story%20House%20PUD%20Amendment%20Staff%20Report%20-%20CC.pdf#page=1",
+      "official_packet_url": "https://public.destinyhosted.com/sheridocs/2026/CC/20261207_686/AGENDApacket_12-07-26_0303_685.pdf#page=2",
+      "official_document_sha256": "cd328d25b69486fa4508cbd88a6bb30c5b3f11bc82027d7c08412a04c25fe075"
+    },
+    {
+      "case_id": "PL-26-37",
+      "project_id": "story-house-village-phase-1",
+      "project_name": "Story House Village Phase 1",
+      "event_date": "2026-11-23",
+      "stage": "commission_recommended",
+      "location": "Story House Village PUD Phase 1",
+      "entry_count": 351,
+      "entry_count_kind": "contemplated_phase_units",
+      "sewer_capacity_equivalent_units": 407,
+      "summary": "The Planning Commission voted unanimously to recommend the major PUD amendment to Council. It would allow party-wall setbacks for attached homes and controlled density redistribution among blocks. The proposal contemplates 351 Phase 1 dwellings, with a separate sewer ceiling of 407 single-family dwelling equivalents.",
+      "official_evidence_url": "https://public.destinyhosted.com/sheridocs/2026/PLAN/20261214_703/4722_2026_11_23%20Planning%20Minutes.pdf#page=4",
+      "official_packet_url": "https://public.destinyhosted.com/sheridocs/2026/PLAN/20261214_703/AGENDApacket_12-14-26_1125_702.pdf#page=6",
+      "official_document_sha256": "88f496219fedb89fc695c1611095179d423ca25c1f62c9a3a0d9e65a58e7c65d"
+    },
+    {
+      "case_id": "PL-26-27",
+      "project_id": "high-tech-business-park-phase-ii",
+      "project_name": "High Tech Business Park Phase II",
+      "event_date": "2026-11-16",
+      "stage": "council_final_plat_approved",
+      "location": "4200 Yellowtail Drive",
+      "entry_count": 7,
+      "entry_count_kind": "final_plat_lots",
+      "sewer_capacity_equivalent_units": null,
+      "summary": "The City Council voted 7–0 to approve Resolution 22-26 and the final plat with the requested variance. The plat divides 45.29 acres into seven lots and one outlot.",
+      "official_evidence_url": "https://public.destinyhosted.com/sheridocs/2026/CC/20261207_686/4712_11.16.26%20BOOK%20VERSION%20CITY%20COUNCIL%20MEETING%20MINUTES.pdf#page=1",
+      "official_packet_url": "https://public.destinyhosted.com/sheridocs/2026/CC/20261207_686/AGENDApacket_12-07-26_0303_685.pdf#page=107",
+      "official_document_sha256": "9a7524c3c0373b3e45e95658e959be3561f8bc489388ad6b74fc8fc885b4bfb1"
+    }
+  ]
+}

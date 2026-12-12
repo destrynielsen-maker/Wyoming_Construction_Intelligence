@@ -8,6 +8,7 @@ from .collectors.base import SourceAccessHold
 from .collectors.laramie_county_current import SMARTGOV_SOURCE_NAME
 from .dashboard import write_public_data
 from .jackson_town_planning import reviewed_snapshot, write_planning
+from .sheridan_planning import reviewed_snapshot as reviewed_sheridan_snapshot, write_sheridan_planning
 from .feeds import write_all_feeds
 from .models import Permit
 from .storage import load_permits, save_permits
@@ -75,6 +76,7 @@ def _fail(collector, exc: Exception, prev: dict | None, existing: dict[str, Perm
 
 def run(root: Path) -> dict:
     planning = reviewed_snapshot()
+    sheridan_planning = reviewed_sheridan_snapshot()
     now = datetime.now(timezone.utc).replace(microsecond=0); generated = now.isoformat(); store = root / "data" / "permits.json"; public = root / "public"; existing = load_permits(store); previous = _previous(public / "data" / "sources.json"); statuses = []; total = 0
     for collector in COLLECTORS:
         prev = previous.get(collector.name)
@@ -96,4 +98,5 @@ def run(root: Path) -> dict:
     for p in permits: classify_permit(p)
     save_permits(store, permits, generated); write_public_data(public, permits, statuses, generated); write_all_feeds(public / "feeds", permits, _site())
     write_planning(public / "data", planning)
+    write_sheridan_planning(public / "data", sheridan_planning)
     return {"generated_at": generated, "total_collected_this_run": total, "total_stored": len(permits), "qualifying_stored": sum(int(p.qualifies) for p in permits), "sources": statuses}

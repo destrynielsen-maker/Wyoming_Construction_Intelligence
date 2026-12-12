@@ -74,11 +74,11 @@ def reviewed_snapshot(path=INTAKE):
     }
 
 
-def write_planning(public_data, snapshot):
+def write_planning(public_data, snapshot, *, export=EXPORT, fields=FIELDS, authority="Town", packet_label="Council packet page"):
     public_data.mkdir(parents=True, exist_ok=True)
-    (public_data / f"{EXPORT}.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    with (public_data / f"{EXPORT}.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+    (public_data / f"{export}.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with (public_data / f"{export}.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(snapshot["observations"])
     columns = (("case_id", "Case"), ("event_date", "Date"), ("stage", "Planning milestone"),
@@ -87,26 +87,27 @@ def write_planning(public_data, snapshot):
     for row in snapshot["observations"]:
         cells = "".join(f'<td data-label="{label}">{escape(str(row[field]))}</td>' for field, label in columns)
         rows.append(
-            f'<tr>{cells}<td><a href="{escape(row["official_evidence_url"])}">Official Town attachment</a> · '
-            f'<a href="{escape(row["official_packet_url"])}">Council packet page</a></td></tr>'
+            f'<tr>{cells}<td><a href="{escape(row["official_evidence_url"])}">Official {escape(authority)} attachment</a> · '
+            f'<a href="{escape(row["official_packet_url"])}">{escape(packet_label)}</a></td></tr>'
         )
     headers = "".join(f"<th>{label}</th>" for _, label in columns)
     latest = snapshot["source_health"]["latest_official_record_date"] or "None verified"
     scope = escape(snapshot["scope"])
     reviewed = escape(snapshot["reviewed_at"][:10])
+    title = escape(snapshot["issuer"]) + " development planning"
     html = (
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Town of Jackson development planning</title>'
+        f'<title>{title}</title>'
         '<style>body{max-width:74rem;margin:1rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color-scheme:light dark}'
         'table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}th,td{text-align:left;padding:.5rem;border-bottom:1px solid GrayText}'
         '@media(max-width:52rem){table,tbody,tr,td{display:block}'
         'thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}'
         'td{border:0;padding:.16rem 0}td[data-label]::before{content:attr(data-label) " · ";font-weight:bold}'
         'tr{border-top:1px solid GrayText;padding:.5rem 0}}</style>'
-        '<h1>Town of Jackson development planning</h1>'
+        f'<h1>{title}</h1>'
         f'<p>Manually reviewed {reviewed}. Latest confirmed planning action {escape(latest)}. {scope}</p>'
-        f'<p><a href="{EXPORT}.csv">CSV</a> · <a href="{EXPORT}.json">JSON and source health</a> · '
-        f'<a href="{ARCHIVE}">Town meeting archive</a></p>'
+        f'<p><a href="{export}.csv">CSV</a> · <a href="{export}.json">JSON and source health</a> · '
+        f'<a href="{escape(snapshot["source_url"])}">{escape(authority)} meeting archive</a></p>'
         f'<table><thead><tr>{headers}<th>Evidence</th></tr></thead><tbody>{"".join(rows)}</tbody></table></html>\n'
     )
-    (public_data / f"{EXPORT}.csv.html").write_text(html, encoding="utf-8")
+    (public_data / f"{export}.csv.html").write_text(html, encoding="utf-8")
