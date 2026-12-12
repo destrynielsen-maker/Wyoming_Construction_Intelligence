@@ -1,0 +1,44 @@
+{
+  "issuer": "Teton County",
+  "reviewed_at": "2026-12-12T00:48:00-07:00",
+  "reviewed_period": {"start": "2026-10-20", "end": "2026-11-17"},
+  "next_edition_date": "2026-12-15",
+  "observations": [
+    {
+      "case_id": "DEV2026-0002",
+      "project_id": "northern-south-park-area-1",
+      "event_date": "2026-10-20",
+      "stage": "approval_order_adopted",
+      "project_name": "Northern South Park Area 1",
+      "location": "Northern South Park Incentive Overlay Area 1, Teton County",
+      "summary": "The County Board adopted the written order granting development-plan approval. Future subdivision and building permits are separate actions.",
+      "official_evidence_url": "https://www.tetoncountywy.gov/AgendaCenter/ViewFile/Minutes/_10202026-3148#page=2",
+      "official_packet_url": "https://www.tetoncountywy.gov/AgendaCenter/ViewFile/Agenda/_10202026-3148#page=1",
+      "official_document_sha256": "f0e5d91d2690a11fc23f99393d002db8f51e890542c3a8c36f6ba664e0861bde"
+    },
+    {
+      "case_id": "SD2026-0004",
+      "project_id": "valley-view-fourth-filing",
+      "event_date": "2026-10-20",
+      "stage": "subdivision_replat_approved",
+      "project_name": "Valley View Subdivision, 4th Filing",
+      "location": "550 W Deer Drive, South Park Business Park, Teton County",
+      "summary": "The County Board approved the vacation and replat of Lot 6 as two business park lots without conditions and directed a notation on the original plat. Recording and building permits are separate actions.",
+      "official_evidence_url": "https://www.tetoncountywy.gov/AgendaCenter/ViewFile/Minutes/_10202026-3148#page=3",
+      "official_packet_url": "https://www.tetoncountywy.gov/AgendaCenter/ViewFile/Agenda/_10202026-3148#page=1",
+      "official_document_sha256": "f0e5d91d2690a11fc23f99393d002db8f51e890542c3a8c36f6ba664e0861bde"
+    },
+    {
+      "case_id": "DEV2026-0003",
+      "project_id": "teton-pines-clubhouse",
+      "event_date": "2026-11-17",
+      "stage": "development_plan_approved",
+      "project_name": "Teton Pines Clubhouse",
+      "location": "3450 N Clubhouse Drive, Teton County",
+      "summary": "The County Board action report records approval of the development plan for an 11,992-square-foot clubhouse addition and remodel. Subsequent written order, conditions and building permit status were not verified.",
+      "official_evidence_url": "https://www.tetoncountywy.gov/m/newsflash/Home/Detail/2673",
+      "official_packet_url": "https://www.tetoncountywy.gov/AgendaCenter/ViewFile/Agenda/_11172026-3166#page=1",
+      "official_document_sha256": "ee358c62f42662dfafc874c084c285eaf1224b03c51e1a2764d3de7272f92777"
+    }
+  ]
+}

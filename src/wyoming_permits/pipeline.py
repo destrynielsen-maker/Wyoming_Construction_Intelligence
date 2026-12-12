@@ -12,6 +12,7 @@ from .sheridan_planning import reviewed_snapshot as reviewed_sheridan_snapshot, 
 from .feeds import write_all_feeds
 from .models import Permit
 from .storage import load_permits, save_permits
+from .teton_county_planning import reviewed_snapshot as reviewed_teton_snapshot, write_teton_planning
 
 def _site() -> str:
     configured = os.environ.get("SITE_BASE_URL", "").strip()
@@ -77,6 +78,7 @@ def _fail(collector, exc: Exception, prev: dict | None, existing: dict[str, Perm
 def run(root: Path) -> dict:
     planning = reviewed_snapshot()
     sheridan_planning = reviewed_sheridan_snapshot()
+    teton_planning = reviewed_teton_snapshot()
     now = datetime.now(timezone.utc).replace(microsecond=0); generated = now.isoformat(); store = root / "data" / "permits.json"; public = root / "public"; existing = load_permits(store); previous = _previous(public / "data" / "sources.json"); statuses = []; total = 0
     for collector in COLLECTORS:
         prev = previous.get(collector.name)
@@ -99,4 +101,5 @@ def run(root: Path) -> dict:
     save_permits(store, permits, generated); write_public_data(public, permits, statuses, generated); write_all_feeds(public / "feeds", permits, _site())
     write_planning(public / "data", planning)
     write_sheridan_planning(public / "data", sheridan_planning)
+    write_teton_planning(public / "data", teton_planning)
     return {"generated_at": generated, "total_collected_this_run": total, "total_stored": len(permits), "qualifying_stored": sum(int(p.qualifies) for p in permits), "sources": statuses}
