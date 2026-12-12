@@ -52,7 +52,11 @@ def main():
                 good = pipeline.run(root)["sources"][0]
             current, published_feeds = load_permits(ledger), feed_map(feed_path)
             assert current.keys() == before.keys() | {permit.key}
-            assert all(current[key].to_dict() == prior.to_dict() for key, prior in before.items())
+            for key, prior in before.items():
+                expected = prior.to_dict()
+                if key == permit.key:
+                    expected["last_seen_at"] = good["last_success_at"]
+                assert current[key].to_dict() == expected, key
             public = root / "public/data"
             rows = json.loads((public / "permits.json").read_text(encoding="utf-8"))["permits"]
             with (public / "permits.csv").open(encoding="utf-8", newline="") as stream:

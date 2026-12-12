@@ -3,6 +3,8 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
+import requests
+
 from wyoming_permits.collectors.green_river import GreenRiverCollector, _HEADER
 
 
@@ -66,3 +68,32 @@ class GreenRiverTests(TestCase):
         with patch("wyoming_permits.collectors.green_river.sleep") as delay:
             collector._get(client, collector.source_url)
             self.assertGreater(delay.call_args.args[0], 0)
+
+    def test_connect_timeout_retries_the_same_url_at_the_crawl_interval(self):
+        collector = GreenRiverCollector()
+        client = MagicMock()
+        response = MagicMock()
+        client.get.side_effect = [requests.ConnectTimeout(), response]
+        with patch("wyoming_permits.collectors.green_river.monotonic", side_effect=[100, 100, 104, 110]):
+            with patch("wyoming_permits.collectors.green_river.sleep") as delay:
+                self.assertIs(collector._get(client, collector.source_url), response)
+        delay.assert_called_once_with(6)
+        self.assertEqual(client.get.call_count, 2)
+        self.assertEqual(client.get.call_args_list[0], client.get.call_args_list[1])
+        response.raise_for_status.assert_called_once_with()
+
+    def test_timeouts_are_bounded_and_http_failures_are_not_retried(self):
+        collector = GreenRiverCollector()
+        client = MagicMock()
+        client.get.side_effect = [requests.ConnectTimeout(), requests.ReadTimeout()]
+        with patch("wyoming_permits.collectors.green_river.sleep"):
+            with self.assertRaisesRegex(RuntimeError, r"timed out twice retrieving .+AMID=35"):
+                collector._get(client, collector.source_url)
+        self.assertEqual(client.get.call_count, 2)
+
+        client.reset_mock(side_effect=True)
+        client.get.return_value.raise_for_status.side_effect = requests.HTTPError("403")
+        with patch("wyoming_permits.collectors.green_river.sleep"):
+            with self.assertRaisesRegex(requests.HTTPError, "403"):
+                collector._get(client, collector.source_url)
+        client.get.assert_called_once()

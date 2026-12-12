@@ -54,13 +54,19 @@ class GreenRiverCollector:
     _next_request = 0
 
     def _get(self, session, url):
-        remaining = self._next_request - monotonic()
-        if remaining > 0:
-            sleep(remaining)
-        self._next_request = monotonic() + self.crawl_delay
-        response = session.get(url, timeout=(10, 30), allow_redirects=False)
-        response.raise_for_status()
-        return response
+        for attempt in range(2):
+            remaining = self._next_request - monotonic()
+            if remaining > 0:
+                sleep(remaining)
+            self._next_request = monotonic() + self.crawl_delay
+            try:
+                response = session.get(url, timeout=(10, 30), allow_redirects=False)
+            except requests.Timeout as exc:
+                if attempt:
+                    raise RuntimeError(f"Green River timed out twice retrieving {url}") from exc
+            else:
+                response.raise_for_status()
+                return response
 
     def _editions(self, page, today):
         links = {}
