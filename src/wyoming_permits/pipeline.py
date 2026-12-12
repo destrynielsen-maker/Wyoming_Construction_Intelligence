@@ -7,6 +7,7 @@ from .collectors import COLLECTORS
 from .collectors.base import SourceAccessHold
 from .collectors.laramie_county_current import SMARTGOV_SOURCE_NAME
 from .dashboard import write_public_data
+from .jackson_town_planning import reviewed_snapshot, write_planning
 from .feeds import write_all_feeds
 from .models import Permit
 from .storage import load_permits, save_permits
@@ -73,6 +74,7 @@ def _fail(collector, exc: Exception, prev: dict | None, existing: dict[str, Perm
     return {"source": collector.name, "status": "degraded" if cached or last else "error", "technical_status": "error", "freshness_status": freshness, "volume_status": "unknown", "records_seen": 0, "qualifying_records": 0, "cached_records": len(cached), "cached_qualifying_records": sum(int(p.qualifies) for p in cached), "newest_permit_date": newest, "oldest_permit_date": min(dates) if dates else None, "days_since_newest_permit": age, "freshness_threshold_days": threshold, "previous_records_seen": (prev or {}).get("records_seen"), "record_count_change_pct": None, "last_attempt_at": last_attempt, "last_success_at": last, "cached_data_available": bool(cached or last), "source_url": getattr(collector, "source_url", getattr(collector, "layer_url", "")), "note": note}
 
 def run(root: Path) -> dict:
+    planning = reviewed_snapshot()
     now = datetime.now(timezone.utc).replace(microsecond=0); generated = now.isoformat(); store = root / "data" / "permits.json"; public = root / "public"; existing = load_permits(store); previous = _previous(public / "data" / "sources.json"); statuses = []; total = 0
     for collector in COLLECTORS:
         prev = previous.get(collector.name)
@@ -93,4 +95,5 @@ def run(root: Path) -> dict:
     permits = list(existing.values())
     for p in permits: classify_permit(p)
     save_permits(store, permits, generated); write_public_data(public, permits, statuses, generated); write_all_feeds(public / "feeds", permits, _site())
+    write_planning(public / "data", planning)
     return {"generated_at": generated, "total_collected_this_run": total, "total_stored": len(permits), "qualifying_stored": sum(int(p.qualifies) for p in permits), "sources": statuses}

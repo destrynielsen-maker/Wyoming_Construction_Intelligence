@@ -66,3 +66,9 @@ python -m http.server 8000 -d public
 Set **Settings → Pages → Source → GitHub Actions**.
 
 The workflow runs every six hours, manually, and automatically after code changes reach `main`.
+
+## Town of Jackson development planning
+
+The planning reader publishes a reviewed selection from the [Town Council meeting archive](https://www.jacksonwy.gov/491/Agendas-Minutes). Each row distinguishes an official Town action from an agenda entry. The Town’s planning milestones and Teton County’s issuing authority have separate records. The Town’s permit-source access hold continues.
+
+Update `data/jackson-town-planning-intake.json` after reviewing new public meeting material. Include the Town case ID, date, evidence attachment, Council packet page, and PDF hash. The ordinary workflow republishes the dated review.
