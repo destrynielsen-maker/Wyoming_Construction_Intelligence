@@ -5,6 +5,21 @@
     <link>https://destrynielsen-maker.github.io/Wyoming_Construction_Intelligence/</link>
     <description>Wyoming new-construction permit intelligence</description>
     <item>
+      <guid isPermaLink="false">WY|casper|bldr-027382-2026</guid>
+      <title>[Casper] Construction of new single family home</title>
+      <link>https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/e2008321-2af0-4f15-bfdf-e3770decf466</link>
+      <description>Category: SINGLE_FAMILY
+Score: 15
+Permit: BLDR-027382-2026
+Issued: 2026-12-14
+Address: 
+Owner: 
+Contractor: 
+Valuation: 
+Units: </description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <guid isPermaLink="false">WY|casper|bldc-027500-2026</guid>
       <title>[Casper] Core &amp; Shell - Excavation, foundation &amp; erection of building shell. **REFER TO BLDC-027230-2026 FOR PLANS RELATED TO THE PROJECT**
 Hoskinson, Casey - ECI Properties, LLC is the Class I general Contractor (system not allowing me to mark him as contractor)
@@ -3741,21 +3756,6 @@ Contractor:
 Valuation: 172934.0
 Units: </description>
       <pubDate>Tue, 27 Jan 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <guid isPermaLink="false">WY|laramie county|bp-26-00050</guid>
-      <title>[Laramie County] COMMERCIAL NEW CONSTRUCTION</title>
-      <link>https://www.laramiecountywy.gov/files/assets/public/v/1/january-2026-building-permits-with-valuations.pdf</link>
-      <description>Category: COMMERCIAL
-Score: 40
-Permit: BP-26-00050
-Issued: 2026-01-26
-Address: 5313 ROAD 204
-Owner: 
-Contractor: 
-Valuation: 2495768.0
-Units: </description>
-      <pubDate>Mon, 26 Jan 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
