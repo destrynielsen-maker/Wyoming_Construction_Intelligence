@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T06:59:43+00:00",
+  "generated_at": "2026-12-15T12:54:56+00:00",
   "permits": [
     {
       "state": "WY",
@@ -28,7 +28,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-14T07:09:59+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -57,7 +57,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T12:54:18+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -86,7 +86,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:03:26+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -114,7 +114,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T18:51:57+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -169,7 +169,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T01:03:51+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -197,7 +197,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -257,7 +257,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -366,7 +366,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -395,7 +395,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -800,7 +800,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -1295,7 +1295,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -1431,7 +1431,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:14:32+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -1866,7 +1866,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-15T06:59:43+00:00"
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     },
     {
       "state": "WY",
@@ -7105,6 +7105,35 @@
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-08-24T20:07:16+00:00",
       "last_seen_at": "2026-12-10T12:55:34+00:00"
+    },
+    {
+      "state": "WY",
+      "jurisdiction": "Casper",
+      "permit_number": "BLDR-027119-2026",
+      "issued_date": "2026-12-15",
+      "permit_type": "Building Residential - New Home Construction Permit",
+      "building_use": "New home",
+      "project_name": "New single family residence.",
+      "address": "6801 TREVETT LN CASPER WY",
+      "units": null,
+      "valuation": null,
+      "contractor": null,
+      "owner": null,
+      "status": "Issued",
+      "source_name": "City of Casper Building Division",
+      "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/7b678607-e403-4f7f-a30e-5dc0bdc9f6aa",
+      "raw": {
+        "official_issue_timestamp": "2026-12-15T00:00:00",
+        "official_application_timestamp": "2026-11-05T14:23:12.827",
+        "official_permit_type": "Building Residential - New Home Construction Permit",
+        "official_work_class": "New Construction"
+      },
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 15,
+      "new_construction_confidence": "HIGH",
+      "first_seen_at": "2026-12-15T12:54:56+00:00",
+      "last_seen_at": "2026-12-15T12:54:56+00:00"
     }
   ]
 }
