@@ -45,7 +45,8 @@ def _casper_whole_home(p: Permit) -> bool:
         and p.permit_type == raw.get("official_permit_type") == "Building Residential - New Home Construction Permit"
         and raw.get("official_work_class") == "New Construction"
         and re.fullmatch(r"BLDR-\d{6}-\d{4}", p.permit_number)
-        and p.address and p.address.strip()
+        # Only promote after the City has returned a verified location in a fresh pull.
+        and raw.get("official_address_type") == "Location" and p.address and p.address.strip()
         and p.issued_date and str(raw.get("official_issue_timestamp") or "").split("T")[0] == p.issued_date
     ):
         return False

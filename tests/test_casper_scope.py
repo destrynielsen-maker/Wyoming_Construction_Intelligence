@@ -34,8 +34,11 @@ class CasperScopeTests(unittest.TestCase):
         self.assertEqual(controls.keys(), CONTROLS.keys())
         for number, home in controls.items():
             self.assertEqual((home.issued_date, home.address), CONTROLS[number])
+            home = replace(home, raw={**home.raw, "official_address_type": "Location"})
             self.assertEqual(classify_permit(replace(home)).classification, "SINGLE_FAMILY")
             for change in (dict(status="Applied"), dict(jurisdiction="Cody"), dict(address=""),
+                           dict(raw={**home.raw, "official_address_type": None}),
+                           dict(raw={**home.raw, "official_address_type": "Mailing"}),
                            dict(raw={**home.raw, "official_work_class": "Trade"}),
                            dict(raw={**home.raw, "official_issue_timestamp": None}),
                            dict(project_name="Install roofing and plumbing for a new single-family home"),
@@ -65,6 +68,14 @@ class CasperScopeTests(unittest.TestCase):
             root = Path(folder)
             for directory in ("public", "data"):
                 shutil.copytree(directory, root / directory)
+            # A failed first acquisition must leave old classifications and RSS untouched.
+            with patch.object(pipeline, "COLLECTORS", [collector]), patch.object(
+                collector, "collect", side_effect=RuntimeError("outage before acquiring the new location evidence")
+            ):
+                initial = pipeline.run(root)["sources"][0]
+            self.assertEqual(initial["technical_status"], "error")
+            self.assertEqual(before, load_permits(root / "data/permits.json"))
+            self.assertEqual(original, feeds(root))
             with patch.object(pipeline, "COLLECTORS", [collector]), patch.object(
                 collector, "collect", side_effect=(first, first, RuntimeError("isolated failure"))
             ):

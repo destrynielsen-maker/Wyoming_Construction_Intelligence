@@ -94,6 +94,7 @@ def _permit(row, issue_day, uuid):
         source_url=f"{_HOME}#/permit/{uuid}",
         raw={
             "official_issue_timestamp": row["IssueDate"],
+            "official_address_type": address["AddressTypeName"] if site else None,
             "official_application_timestamp": row.get("ApplyDate"),
             "official_permit_type": category,
             "official_work_class": row["CaseWorkclass"],
