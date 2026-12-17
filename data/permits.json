@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:51:08+00:00",
+  "generated_at": "2026-12-17T08:10:18+00:00",
   "permits": [
     {
       "state": "WY",
@@ -19,6 +19,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/852e9be4-af82-4f7f-bd84-782cd6744e59",
       "raw": {
         "official_issue_timestamp": "2026-12-15T10:46:19",
+        "official_address_type": null,
         "official_application_timestamp": "2026-12-08T09:26:37",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
@@ -28,7 +29,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-15T18:53:28+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -48,6 +49,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/7b678607-e403-4f7f-a30e-5dc0bdc9f6aa",
       "raw": {
         "official_issue_timestamp": "2026-12-15T00:00:00",
+        "official_address_type": "Location",
         "official_application_timestamp": "2026-11-05T14:23:12.827",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
@@ -57,7 +59,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-15T12:54:56+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -77,6 +79,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/e2008321-2af0-4f15-bfdf-e3770decf466",
       "raw": {
         "official_issue_timestamp": "2026-12-14T00:00:00",
+        "official_address_type": null,
         "official_application_timestamp": "2026-11-30T12:25:50",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
@@ -86,7 +89,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-14T07:09:59+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -106,6 +109,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/13dd5a4e-5705-4432-9c03-dce140ee8ebb",
       "raw": {
         "official_issue_timestamp": "2026-12-11T00:00:00",
+        "official_address_type": "Location",
         "official_application_timestamp": "2026-11-06T05:20:44.25",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
@@ -115,7 +119,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T12:54:18+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -135,6 +139,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/c015e81d-e711-4b9a-ac34-13675382378c",
       "raw": {
         "official_issue_timestamp": "2026-12-11T00:00:00",
+        "official_address_type": null,
         "official_application_timestamp": "2026-12-07T16:11:54",
         "official_permit_type": "Building Commercial - New Construction",
         "official_work_class": "New Construction"
@@ -144,7 +149,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:03:26+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -172,7 +177,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T18:51:57+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -199,7 +204,7 @@
       "score": 40,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:03:26+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -227,7 +232,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-10T01:03:51+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -247,16 +252,17 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/4dd66dbe-06b2-46cb-a7a0-9bdacad0a785",
       "raw": {
         "official_issue_timestamp": "2026-12-09T00:00:00",
+        "official_address_type": "Location",
         "official_application_timestamp": "2026-12-02T13:35:19.037",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
       },
-      "classification": "OTHER",
-      "qualifies": false,
-      "score": 0,
-      "new_construction_confidence": "LOW",
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 15,
+      "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-09T12:52:36+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -276,16 +282,17 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/a8b098e8-4f5a-411b-ae28-bbd8a74a1505",
       "raw": {
         "official_issue_timestamp": "2026-12-09T00:00:00",
+        "official_address_type": "Location",
         "official_application_timestamp": "2026-12-02T13:32:20.443",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
       },
-      "classification": "OTHER",
-      "qualifies": false,
-      "score": 0,
-      "new_construction_confidence": "LOW",
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 15,
+      "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-09T12:52:36+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -313,7 +320,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -333,16 +340,17 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/529eb31c-2ec8-44fe-8909-5899ed3d95ff",
       "raw": {
         "official_issue_timestamp": "2026-12-08T16:23:15",
+        "official_address_type": "Location",
         "official_application_timestamp": "2026-11-12T09:43:45.77",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
       },
-      "classification": "OTHER",
-      "qualifies": false,
-      "score": 0,
-      "new_construction_confidence": "LOW",
+      "classification": "SINGLE_FAMILY",
+      "qualifies": true,
+      "score": 15,
+      "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-09T00:56:38+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -393,6 +401,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/1826eb5e-4299-4368-8eb6-5eb4a0dd6271",
       "raw": {
         "official_issue_timestamp": "2026-11-24T00:00:00",
+        "official_address_type": "Location",
         "official_application_timestamp": "2026-11-11T15:51:15.297",
         "official_permit_type": "Building Residential - New Home Construction Permit",
         "official_work_class": "New Construction"
@@ -402,7 +411,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -429,7 +438,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -456,7 +465,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -483,7 +492,7 @@
       "score": 40,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:03:26+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -511,7 +520,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -531,6 +540,7 @@
       "source_url": "https://eg.casperwy.gov/EnerGov_Prod/selfservice#/permit/21e0837a-3a58-4f17-872c-05b20f8d869e",
       "raw": {
         "official_issue_timestamp": "2026-11-19T00:00:00",
+        "official_address_type": null,
         "official_application_timestamp": "2026-06-09T10:53:40.227",
         "official_permit_type": "Building Commercial - New Construction",
         "official_work_class": "New Construction"
@@ -540,7 +550,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:58:56+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -888,7 +898,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:03:26+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -945,7 +955,7 @@
       "score": 30,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -2083,7 +2093,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -2546,7 +2556,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -2844,7 +2854,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -3060,7 +3070,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -3277,7 +3287,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-11T18:14:32+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -3547,7 +3557,7 @@
       "score": 20,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -4224,7 +4234,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -4413,7 +4423,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-05T23:23:42+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
@@ -4441,7 +4451,7 @@
       "score": 15,
       "new_construction_confidence": "HIGH",
       "first_seen_at": "2026-12-08T20:03:27+00:00",
-      "last_seen_at": "2026-12-17T06:51:08+00:00"
+      "last_seen_at": "2026-12-17T08:10:18+00:00"
     },
     {
       "state": "WY",
