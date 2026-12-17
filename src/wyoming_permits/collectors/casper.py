@@ -194,7 +194,7 @@ class CasperCollector:
             sorted(permits, key=lambda permit: (permit.issued_date, permit.permit_number), reverse=True),
             self.source_url,
             "City of Casper Building Division issuances. "
-            f"{inspected} public permit records reconciled from {start} through {end}; "
-            f"{len(permits)} issued new single-family homes and new principal commercial buildings collected. "
+            f"{inspected} public permit records reconciled from {start} through {end}. "
+            f"{len(permits)} issued new-home and commercial building candidates before final scope filtering. "
             "Coverage follows the City of Casper permit authority and excludes Natrona County agency records.",
         )
